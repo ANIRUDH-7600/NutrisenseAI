@@ -43,7 +43,7 @@ To investigate whether machine learning models trained on routine, non-anthropom
 - **Multi-Target Nutritional Intelligence:** Tri-target architecture assessing chronic stunting, composite underweight, and acute wasting simultaneously.
 - **Sensitivity-Constrained Operating Points:** Validation-derived decision thresholds optimized to achieve $\ge 60\%$ sensitivity on imbalanced outcomes.
 - **Security-Hardened Architecture:** Asynchronous FastAPI backend with stateless JWT token revocation, user-level screening isolation (IDOR/BOLA defense), bcrypt password hashing, Pydantic v2 input sanitization, and SHA-256 cryptographic model verification.
-- **100% Automated Test Coverage:** Validated across comprehensive test suites (43 core inference & API tests, 125 security/auth tests, and 12 frontend tests).
+- **Automated Test Coverage:** Validated across automated backend API/security/ML test suites (192 API, security, database, and inference tests; 29 ML validation, explainability, and What-If tests) and 16 frontend unit tests.
 
 ---
 
@@ -325,13 +325,19 @@ npm run dev
 
 NutriSense AI includes comprehensive automated regression suites:
 
-### Backend Tests (168 Core Tests / 420 Full Pipeline Tests)
+### Backend Tests (192 API, Security, Database & Inference Tests)
 ```bash
 cd backend
-python -m pytest tests/test_security_phase1.py tests/test_register_phase2.py tests/test_login_phase3.py tests/test_logout_phase4.py tests/test_route_protection_phase5.py tests/test_ownership_phase6.py tests/test_security_hardening_phase7.py tests/test_api.py tests/test_inference_pipeline.py tests/test_features_8.py
+python -m pytest tests/test_security_phase1.py tests/test_register_phase2.py tests/test_login_phase3.py tests/test_logout_phase4.py tests/test_route_protection_phase5.py tests/test_ownership_phase6.py tests/test_security_hardening_phase7.py tests/test_api.py tests/test_inference_pipeline.py tests/test_database.py tests/test_model_performance_api.py tests/test_rate_limiter_proxy.py -q
 ```
 
-### Frontend Tests (12 Unit Tests)
+### ML Research & Explainability/What-If Tests (29 Tests)
+```bash
+cd backend
+python -m pytest tests/test_deep_research.py tests/test_features_8.py tests/test_model_improvement.py -q
+```
+
+### Frontend Tests (16 Unit Tests)
 ```bash
 cd frontend
 npm test
