@@ -1,0 +1,305 @@
+[
+  {
+    "target": "stunting",
+    "experiment": "Exp_A_Original_30",
+    "feature_count": 30,
+    "features_added": [],
+    "roc_auc": 0.667,
+    "f1_score": 0.5359,
+    "recall": 0.6107,
+    "precision": 0.4774,
+    "brier_score": 0.2112,
+    "fit_time_sec": 8.25
+  },
+  {
+    "target": "stunting",
+    "experiment": "Exp_B_Original_Plus_Maternal",
+    "feature_count": 34,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span"
+    ],
+    "roc_auc": 0.6669,
+    "f1_score": 0.5381,
+    "recall": 0.6126,
+    "precision": 0.4797,
+    "brier_score": 0.2112,
+    "fit_time_sec": 9.34
+  },
+  {
+    "target": "stunting",
+    "experiment": "Exp_C_Original_Plus_Child_Vulnerability",
+    "feature_count": 35,
+    "features_added": [
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity"
+    ],
+    "roc_auc": 0.6672,
+    "f1_score": 0.5374,
+    "recall": 0.6115,
+    "precision": 0.4793,
+    "brier_score": 0.2112,
+    "fit_time_sec": 7.75
+  },
+  {
+    "target": "stunting",
+    "experiment": "Exp_D_Original_Plus_Healthcare",
+    "feature_count": 32,
+    "features_added": [
+      "adequate_anc",
+      "short_birth_interval"
+    ],
+    "roc_auc": 0.6669,
+    "f1_score": 0.5381,
+    "recall": 0.6134,
+    "precision": 0.4793,
+    "brier_score": 0.2112,
+    "fit_time_sec": 6.03
+  },
+  {
+    "target": "stunting",
+    "experiment": "Exp_E_Original_Plus_WASH",
+    "feature_count": 31,
+    "features_added": [
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.6672,
+    "f1_score": 0.5378,
+    "recall": 0.6139,
+    "precision": 0.4785,
+    "brier_score": 0.2111,
+    "fit_time_sec": 5.92
+  },
+  {
+    "target": "stunting",
+    "experiment": "Exp_F_All_Engineered_Features",
+    "feature_count": 42,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity",
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "adequate_anc",
+      "short_birth_interval",
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.667,
+    "f1_score": 0.5368,
+    "recall": 0.6119,
+    "precision": 0.4782,
+    "brier_score": 0.2112,
+    "fit_time_sec": 9.47
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_A_Original_30",
+    "feature_count": 30,
+    "features_added": [],
+    "roc_auc": 0.6804,
+    "f1_score": 0.5134,
+    "recall": 0.6733,
+    "precision": 0.4149,
+    "brier_score": 0.1942,
+    "fit_time_sec": 6.17
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_B_Original_Plus_Maternal",
+    "feature_count": 34,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span"
+    ],
+    "roc_auc": 0.6805,
+    "f1_score": 0.5124,
+    "recall": 0.6719,
+    "precision": 0.4141,
+    "brier_score": 0.1941,
+    "fit_time_sec": 6.31
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_C_Original_Plus_Child_Vulnerability",
+    "feature_count": 35,
+    "features_added": [
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity"
+    ],
+    "roc_auc": 0.6799,
+    "f1_score": 0.513,
+    "recall": 0.6734,
+    "precision": 0.4144,
+    "brier_score": 0.1943,
+    "fit_time_sec": 7.44
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_D_Original_Plus_Healthcare",
+    "feature_count": 32,
+    "features_added": [
+      "adequate_anc",
+      "short_birth_interval"
+    ],
+    "roc_auc": 0.6801,
+    "f1_score": 0.5127,
+    "recall": 0.6716,
+    "precision": 0.4146,
+    "brier_score": 0.1942,
+    "fit_time_sec": 7.1
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_E_Original_Plus_WASH",
+    "feature_count": 31,
+    "features_added": [
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.6802,
+    "f1_score": 0.5113,
+    "recall": 0.6687,
+    "precision": 0.414,
+    "brier_score": 0.1942,
+    "fit_time_sec": 6.09
+  },
+  {
+    "target": "underweight",
+    "experiment": "Exp_F_All_Engineered_Features",
+    "feature_count": 42,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity",
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "adequate_anc",
+      "short_birth_interval",
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.6806,
+    "f1_score": 0.5146,
+    "recall": 0.6748,
+    "precision": 0.4159,
+    "brier_score": 0.1941,
+    "fit_time_sec": 8.98
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_A_Original_30",
+    "feature_count": 30,
+    "features_added": [],
+    "roc_auc": 0.6219,
+    "f1_score": 0.3477,
+    "recall": 0.6722,
+    "precision": 0.2345,
+    "brier_score": 0.1474,
+    "fit_time_sec": 8.04
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_B_Original_Plus_Maternal",
+    "feature_count": 34,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span"
+    ],
+    "roc_auc": 0.6221,
+    "f1_score": 0.3492,
+    "recall": 0.6829,
+    "precision": 0.2346,
+    "brier_score": 0.1474,
+    "fit_time_sec": 7.89
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_C_Original_Plus_Child_Vulnerability",
+    "feature_count": 35,
+    "features_added": [
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity"
+    ],
+    "roc_auc": 0.6212,
+    "f1_score": 0.3477,
+    "recall": 0.6807,
+    "precision": 0.2334,
+    "brier_score": 0.1474,
+    "fit_time_sec": 6.83
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_D_Original_Plus_Healthcare",
+    "feature_count": 32,
+    "features_added": [
+      "adequate_anc",
+      "short_birth_interval"
+    ],
+    "roc_auc": 0.6219,
+    "f1_score": 0.3488,
+    "recall": 0.6815,
+    "precision": 0.2344,
+    "brier_score": 0.1474,
+    "fit_time_sec": 7.03
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_E_Original_Plus_WASH",
+    "feature_count": 31,
+    "features_added": [
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.6214,
+    "f1_score": 0.346,
+    "recall": 0.6674,
+    "precision": 0.2335,
+    "brier_score": 0.1475,
+    "fit_time_sec": 6.35
+  },
+  {
+    "target": "wasting",
+    "experiment": "Exp_F_All_Engineered_Features",
+    "feature_count": 42,
+    "features_added": [
+      "mother_underweight",
+      "mother_overweight",
+      "teenage_mother_first_birth",
+      "reproductive_years_span",
+      "low_birth_weight",
+      "morbidity_burden",
+      "has_any_morbidity",
+      "infant_under_6m",
+      "toddler_6_to_23m",
+      "adequate_anc",
+      "short_birth_interval",
+      "wash_vulnerability_score"
+    ],
+    "roc_auc": 0.6224,
+    "f1_score": 0.3477,
+    "recall": 0.6793,
+    "precision": 0.2337,
+    "brier_score": 0.1474,
+    "fit_time_sec": 8.3
+  }
+]

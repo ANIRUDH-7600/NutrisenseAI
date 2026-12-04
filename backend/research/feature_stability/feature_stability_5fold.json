@@ -1,0 +1,197 @@
+{
+  "stunting": {
+    "top_10_stable_features": [
+      {
+        "feature": "child_age_months",
+        "mean_importance": 0.13912,
+        "std_importance": 0.00344,
+        "coef_variation": 0.025
+      },
+      {
+        "feature": "mother_bmi",
+        "mean_importance": 0.09073,
+        "std_importance": 0.0067,
+        "coef_variation": 0.074
+      },
+      {
+        "feature": "birth_weight_kg",
+        "mean_importance": 0.08626,
+        "std_importance": 0.00388,
+        "coef_variation": 0.045
+      },
+      {
+        "feature": "preceding_birth_interval_months",
+        "mean_importance": 0.06724,
+        "std_importance": 0.0021,
+        "coef_variation": 0.031
+      },
+      {
+        "feature": "mother_age_first_birth",
+        "mean_importance": 0.0408,
+        "std_importance": 0.00154,
+        "coef_variation": 0.038
+      },
+      {
+        "feature": "anc_visits_count",
+        "mean_importance": 0.03425,
+        "std_importance": 0.00266,
+        "coef_variation": 0.078
+      },
+      {
+        "feature": "mother_age_years",
+        "mean_importance": 0.03149,
+        "std_importance": 0.0022,
+        "coef_variation": 0.07
+      },
+      {
+        "feature": "wealth_quintile",
+        "mean_importance": 0.03133,
+        "std_importance": 0.00151,
+        "coef_variation": 0.048
+      },
+      {
+        "feature": "total_children_born",
+        "mean_importance": 0.02761,
+        "std_importance": 0.0007,
+        "coef_variation": 0.025
+      },
+      {
+        "feature": "reproductive_years_span",
+        "mean_importance": 0.02557,
+        "std_importance": 0.00235,
+        "coef_variation": 0.092
+      }
+    ],
+    "all_features_count": 89
+  },
+  "underweight": {
+    "top_10_stable_features": [
+      {
+        "feature": "child_age_months",
+        "mean_importance": 0.12476,
+        "std_importance": 0.00436,
+        "coef_variation": 0.035
+      },
+      {
+        "feature": "mother_bmi",
+        "mean_importance": 0.1017,
+        "std_importance": 0.00462,
+        "coef_variation": 0.045
+      },
+      {
+        "feature": "birth_weight_kg",
+        "mean_importance": 0.08052,
+        "std_importance": 0.00201,
+        "coef_variation": 0.025
+      },
+      {
+        "feature": "preceding_birth_interval_months",
+        "mean_importance": 0.05283,
+        "std_importance": 0.00285,
+        "coef_variation": 0.054
+      },
+      {
+        "feature": "wealth_quintile",
+        "mean_importance": 0.04153,
+        "std_importance": 0.00114,
+        "coef_variation": 0.027
+      },
+      {
+        "feature": "anc_visits_count",
+        "mean_importance": 0.03715,
+        "std_importance": 0.00337,
+        "coef_variation": 0.091
+      },
+      {
+        "feature": "reproductive_years_span",
+        "mean_importance": 0.03532,
+        "std_importance": 0.00232,
+        "coef_variation": 0.066
+      },
+      {
+        "feature": "mother_age_first_birth",
+        "mean_importance": 0.03244,
+        "std_importance": 0.00157,
+        "coef_variation": 0.048
+      },
+      {
+        "feature": "mother_age_years",
+        "mean_importance": 0.02965,
+        "std_importance": 0.00208,
+        "coef_variation": 0.07
+      },
+      {
+        "feature": "state_id_24",
+        "mean_importance": 0.02322,
+        "std_importance": 0.00067,
+        "coef_variation": 0.029
+      }
+    ],
+    "all_features_count": 89
+  },
+  "wasting": {
+    "top_10_stable_features": [
+      {
+        "feature": "mother_bmi",
+        "mean_importance": 0.11358,
+        "std_importance": 0.00193,
+        "coef_variation": 0.017
+      },
+      {
+        "feature": "child_age_months",
+        "mean_importance": 0.10571,
+        "std_importance": 0.00355,
+        "coef_variation": 0.034
+      },
+      {
+        "feature": "birth_weight_kg",
+        "mean_importance": 0.06243,
+        "std_importance": 0.00649,
+        "coef_variation": 0.104
+      },
+      {
+        "feature": "preceding_birth_interval_months",
+        "mean_importance": 0.05437,
+        "std_importance": 0.00358,
+        "coef_variation": 0.066
+      },
+      {
+        "feature": "mother_age_years",
+        "mean_importance": 0.05075,
+        "std_importance": 0.0031,
+        "coef_variation": 0.061
+      },
+      {
+        "feature": "anc_visits_count",
+        "mean_importance": 0.04669,
+        "std_importance": 0.00338,
+        "coef_variation": 0.072
+      },
+      {
+        "feature": "mother_age_first_birth",
+        "mean_importance": 0.04084,
+        "std_importance": 0.00233,
+        "coef_variation": 0.057
+      },
+      {
+        "feature": "wealth_quintile",
+        "mean_importance": 0.03329,
+        "std_importance": 0.00377,
+        "coef_variation": 0.113
+      },
+      {
+        "feature": "reproductive_years_span",
+        "mean_importance": 0.03136,
+        "std_importance": 0.00198,
+        "coef_variation": 0.063
+      },
+      {
+        "feature": "household_size",
+        "mean_importance": 0.02934,
+        "std_importance": 0.00196,
+        "coef_variation": 0.067
+      }
+    ],
+    "all_features_count": 89
+  }
+}

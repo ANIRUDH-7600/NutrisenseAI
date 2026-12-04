@@ -1,0 +1,907 @@
+{
+  "metadata_version": "2.0.0",
+  "schema_version": "scenario-a-30-v2",
+  "step": "Feature Engineering (30-Feature Scenario-A)",
+  "scenario": "Scenario A \u2014 Community Pre-Screening",
+  "rationale_sensitive_exclusion": "The final Scenario-A feature set excludes selected socially sensitive household and demographic attributes to reduce reliance on sensitive characteristics in the screening model and simplify community pre-screening input requirements. Removing sensitive predictors does not by itself establish fairness or absence of bias.",
+  "removed_features": [
+    "household_head_female",
+    "caste_category",
+    "religion_category",
+    "mother_education_level"
+  ],
+  "total_records": 221263,
+  "total_candidate_features_in_matrix": 30,
+  "features": [
+    "child_age_months",
+    "child_age_group",
+    "child_sex_male",
+    "birth_order",
+    "is_multiple_birth",
+    "is_firstborn",
+    "preceding_birth_interval_months",
+    "birth_size_ordinal",
+    "birth_weight_kg",
+    "birth_weight_missing",
+    "delivery_place_type",
+    "still_breastfeeding",
+    "diarrhea_recent",
+    "fever_recent",
+    "cough_recent",
+    "mother_age_years",
+    "mother_age_first_birth",
+    "mother_bmi",
+    "mother_bmi_missing",
+    "total_children_born",
+    "anc_visits_count",
+    "anc_visits_missing",
+    "wealth_quintile",
+    "is_rural",
+    "drinking_water_type",
+    "sanitation_facility_type",
+    "has_electricity",
+    "clean_cooking_fuel",
+    "household_size",
+    "state_id"
+  ],
+  "categorical_features": [
+    "child_age_group",
+    "delivery_place_type",
+    "drinking_water_type",
+    "sanitation_facility_type",
+    "state_id"
+  ],
+  "numerical_features": [
+    "child_age_months",
+    "child_sex_male",
+    "birth_order",
+    "is_multiple_birth",
+    "is_firstborn",
+    "preceding_birth_interval_months",
+    "birth_size_ordinal",
+    "birth_weight_kg",
+    "birth_weight_missing",
+    "still_breastfeeding",
+    "diarrhea_recent",
+    "fever_recent",
+    "cough_recent",
+    "mother_age_years",
+    "mother_age_first_birth",
+    "mother_bmi",
+    "mother_bmi_missing",
+    "total_children_born",
+    "anc_visits_count",
+    "anc_visits_missing",
+    "wealth_quintile",
+    "is_rural",
+    "has_electricity",
+    "clean_cooking_fuel",
+    "household_size"
+  ],
+  "domain_distribution": {
+    "A. Child Demographics": 7,
+    "B. Birth Characteristics": 4,
+    "C. Breastfeeding / Feeding": 1,
+    "D. Child Health": 3,
+    "E. Maternal Characteristics": 7,
+    "F. Household Socioeconomic": 2,
+    "G. Household Environment": 5,
+    "H. Geographic Characteristics": 1
+  },
+  "feature_statistics": {
+    "child_age_months": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 60
+    },
+    "child_age_group": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "object",
+      "unique_values_count": 6
+    },
+    "child_sex_male": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "birth_order": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 16
+    },
+    "is_multiple_birth": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "is_firstborn": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "preceding_birth_interval_months": {
+      "valid_count": 136133,
+      "missing_count": 85130,
+      "missing_pct": 38.47,
+      "data_type": "float64",
+      "unique_values_count": 242
+    },
+    "birth_size_ordinal": {
+      "valid_count": 218383,
+      "missing_count": 2880,
+      "missing_pct": 1.3,
+      "data_type": "float64",
+      "unique_values_count": 5
+    },
+    "birth_weight_kg": {
+      "valid_count": 200376,
+      "missing_count": 20887,
+      "missing_pct": 9.44,
+      "data_type": "float64",
+      "unique_values_count": 978
+    },
+    "birth_weight_missing": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "delivery_place_type": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "object",
+      "unique_values_count": 3
+    },
+    "still_breastfeeding": {
+      "valid_count": 211369,
+      "missing_count": 9894,
+      "missing_pct": 4.47,
+      "data_type": "float64",
+      "unique_values_count": 2
+    },
+    "diarrhea_recent": {
+      "valid_count": 221023,
+      "missing_count": 240,
+      "missing_pct": 0.11,
+      "data_type": "float64",
+      "unique_values_count": 2
+    },
+    "fever_recent": {
+      "valid_count": 221119,
+      "missing_count": 144,
+      "missing_pct": 0.07,
+      "data_type": "float64",
+      "unique_values_count": 2
+    },
+    "cough_recent": {
+      "valid_count": 221006,
+      "missing_count": 257,
+      "missing_pct": 0.12,
+      "data_type": "float64",
+      "unique_values_count": 2
+    },
+    "mother_age_years": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 35
+    },
+    "mother_age_first_birth": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 42
+    },
+    "mother_bmi": {
+      "valid_count": 215410,
+      "missing_count": 5853,
+      "missing_pct": 2.65,
+      "data_type": "float64",
+      "unique_values_count": 2949
+    },
+    "mother_bmi_missing": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "total_children_born": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 16
+    },
+    "anc_visits_count": {
+      "valid_count": 168553,
+      "missing_count": 52710,
+      "missing_pct": 23.82,
+      "data_type": "float64",
+      "unique_values_count": 84
+    },
+    "anc_visits_missing": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "wealth_quintile": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 5
+    },
+    "is_rural": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "drinking_water_type": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "object",
+      "unique_values_count": 3
+    },
+    "sanitation_facility_type": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "object",
+      "unique_values_count": 4
+    },
+    "has_electricity": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "clean_cooking_fuel": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 2
+    },
+    "household_size": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "float64",
+      "unique_values_count": 30
+    },
+    "state_id": {
+      "valid_count": 221263,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "data_type": "int64",
+      "unique_values_count": 36
+    }
+  },
+  "candidate_feature_inventory": {
+    "child_age_months": {
+      "source_col": "hw1",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Child's exact age in completed months at interview (0-59 months).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through as numerical predictor.",
+      "scaling_recommendation": "StandardScaler / RobustScaler for linear models; unscaled for tree models."
+    },
+    "child_age_group": {
+      "source_col": "hw1",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "ordinal",
+      "description": "Clinical developmental age bracket (0-5, 6-11, 12-23, 24-35, 36-47, 48-59 months).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Ordinal integer encoding or One-Hot encoding for linear baselines.",
+      "scaling_recommendation": "None."
+    },
+    "child_sex": {
+      "source_col": "b4",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Biological sex of child (1=Male, 0=Female).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Binary (1=Male, 0=Female).",
+      "scaling_recommendation": "Pass-through."
+    },
+    "birth_order": {
+      "source_col": "bord",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Birth order number of child relative to mother's full birth history.",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through as numerical count.",
+      "scaling_recommendation": "StandardScaler for linear models; unscaled for tree models."
+    },
+    "is_multiple_birth": {
+      "source_col": "b0",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Indicator if child was born as twin, triplet, or multiple birth (1=Multiple, 0=Single).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Binary indicator (1 if b0 > 0 else 0).",
+      "scaling_recommendation": "Pass-through."
+    },
+    "preceding_birth_interval": {
+      "source_col": "b11",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Preceding birth interval in completed months.",
+      "missingness_type": "structural_firstborn",
+      "missingness_strategy": "Paired with is_firstborn indicator; missing values imputed with median on training split.",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "is_firstborn": {
+      "source_col": "b11",
+      "domain": "A. Child Demographics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Structural indicator for firstborn child with no preceding sibling (1=Firstborn, 0=Has older sibling).",
+      "missingness_type": "none",
+      "missingness_strategy": "Derived from b11 isna() / bord == 1.",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "birth_size": {
+      "source_col": "m18_clean",
+      "domain": "B. Birth Characteristics",
+      "role": "included",
+      "feature_type": "ordinal",
+      "description": "Subjective size of child at birth reported by mother (1=Very large to 5=Very small).",
+      "missingness_type": "informative_nonresponse",
+      "missingness_strategy": "Imputed with training mode (3=Average) or dedicated missing category.",
+      "encoding_strategy": "Ordinal integer encoding (1 to 5).",
+      "scaling_recommendation": "Unscaled or MinMax for linear models."
+    },
+    "birth_weight_kg": {
+      "source_col": "birth_weight_kg",
+      "domain": "B. Birth Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Recorded or recalled birth weight in kilograms (0.5 to 6.0 kg).",
+      "missingness_type": "unmeasured_home_delivery",
+      "missingness_strategy": "Paired with birth_weight_missing indicator; imputed with training median.",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "birth_weight_missing": {
+      "source_col": "birth_weight_kg",
+      "domain": "B. Birth Characteristics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Binary indicator that a valid birth weight value is unavailable after Step 4 cleaning (1=Unavailable, 0=Available).",
+      "missingness_type": "none",
+      "missingness_strategy": "Derived from birth_weight_kg isna().",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "delivery_place": {
+      "source_col": "m15",
+      "domain": "B. Birth Characteristics",
+      "role": "included",
+      "feature_type": "nominal",
+      "description": "Grouped place of delivery (Public Facility, Private Facility, Home Delivery, Other).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "One-Hot encoding.",
+      "scaling_recommendation": "None."
+    },
+    "still_breastfeeding": {
+      "source_col": "still_breastfeeding",
+      "domain": "C. Breastfeeding / Feeding",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Indicator if child is currently being breastfed (1=Yes, 0=No/Weaned).",
+      "missingness_type": "nonresponse",
+      "missingness_strategy": "Imputed with training mode or explicit missing category.",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "diarrhea_recent": {
+      "source_col": "diarrhea_recent",
+      "domain": "D. Child Health",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Child experienced acute diarrhea in the preceding 2 weeks (1=Yes, 0=No).",
+      "missingness_type": "minimal_nonresponse",
+      "missingness_strategy": "Imputed with 0 (No) on training split (0.11% missing).",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "fever_recent": {
+      "source_col": "fever_recent",
+      "domain": "D. Child Health",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Child experienced fever in the preceding 2 weeks (1=Yes, 0=No).",
+      "missingness_type": "minimal_nonresponse",
+      "missingness_strategy": "Imputed with 0 (No) on training split (0.07% missing).",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "cough_recent": {
+      "source_col": "cough_recent",
+      "domain": "D. Child Health",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Child experienced acute cough / respiratory symptoms in preceding 2 weeks (1=Yes, 0=No).",
+      "missingness_type": "minimal_nonresponse",
+      "missingness_strategy": "Imputed with 0 (No) on training split (0.12% missing).",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "mother_age_years": {
+      "source_col": "v012",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Mother's current age in completed years at interview (15-49 years).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "mother_age_at_first_birth": {
+      "source_col": "v212",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Mother's age at first birth in completed years.",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "mother_bmi": {
+      "source_col": "v445_clean",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Mother's Body Mass Index in kg/m^2 (observed range 12.02 to 59.99).",
+      "missingness_type": "nonresponse_flagged",
+      "missingness_strategy": "Paired with mother_bmi_missing indicator; imputed with training median.",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler / RobustScaler for linear models."
+    },
+    "mother_bmi_missing": {
+      "source_col": "v445_clean",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Binary indicator that a valid maternal BMI value is unavailable after Step 4 cleaning (1=Unavailable, 0=Available).",
+      "missingness_type": "none",
+      "missingness_strategy": "Derived from v445_clean isna().",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "total_children_born": {
+      "source_col": "v201",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Total number of children ever born to mother (parity count).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "anc_visits_count": {
+      "source_col": "m14_clean",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Reported number of antenatal care visits during pregnancy (0 to 95 visits).",
+      "missingness_type": "recall_nonresponse",
+      "missingness_strategy": "Paired with anc_visits_missing indicator; imputed with training median.",
+      "encoding_strategy": "Pass-through numerical.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "anc_visits_missing": {
+      "source_col": "m14_clean",
+      "domain": "E. Maternal Characteristics",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Binary indicator that a valid ANC visit count is unavailable after Step 4 cleaning (1=Unavailable, 0=Available).",
+      "missingness_type": "none",
+      "missingness_strategy": "Derived from m14_clean isna().",
+      "encoding_strategy": "Binary indicator.",
+      "scaling_recommendation": "Pass-through."
+    },
+    "wealth_quintile": {
+      "source_col": "v190",
+      "domain": "F. Household Socioeconomic",
+      "role": "included",
+      "feature_type": "ordinal",
+      "description": "Household wealth index combined quintile (1=Poorest to 5=Richest). Ordinal encoding represents category order but does not imply equal numerical distances.",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Ordinal integer encoding (1 to 5).",
+      "scaling_recommendation": "Unscaled or MinMax for linear models."
+    },
+    "residence_type": {
+      "source_col": "v025",
+      "domain": "F. Household Socioeconomic",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Type of place of residence (1=Rural, 0=Urban).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Binary indicator (1 if v025==2 [Rural] else 0).",
+      "scaling_recommendation": "Pass-through."
+    },
+    "drinking_water_type": {
+      "source_col": "v113",
+      "domain": "G. Household Environment",
+      "role": "included",
+      "feature_type": "nominal",
+      "description": "WHO/UNICEF JMP drinking water category (Improved Piped, Improved Groundwater/Bottled, Unimproved/Surface).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "One-Hot encoding.",
+      "scaling_recommendation": "None."
+    },
+    "sanitation_facility_type": {
+      "source_col": "v116",
+      "domain": "G. Household Environment",
+      "role": "included",
+      "feature_type": "nominal",
+      "description": "WHO/UNICEF JMP toilet facility category (Flush Toilet, Pit Latrine, Open Defecation / None).",
+      "missingness_type": "minimal",
+      "missingness_strategy": "Imputed with training mode (1 record missing).",
+      "encoding_strategy": "One-Hot encoding.",
+      "scaling_recommendation": "None."
+    },
+    "has_electricity": {
+      "source_col": "v119",
+      "domain": "G. Household Environment",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Household has electric connection (1=Yes, 0=No).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Binary indicator (1 if v119==1 else 0).",
+      "scaling_recommendation": "Pass-through."
+    },
+    "clean_cooking_fuel": {
+      "source_col": "v161",
+      "domain": "G. Household Environment",
+      "role": "included",
+      "feature_type": "binary",
+      "description": "Household uses clean cooking fuel [LPG/Natural Gas/Electricity/Biogas] vs Biomass/Solid (1=Clean, 0=Solid/Biomass).",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Binary indicator (1 if v161 in [1, 2, 3] else 0).",
+      "scaling_recommendation": "Pass-through."
+    },
+    "household_size": {
+      "source_col": "v136",
+      "domain": "G. Household Environment",
+      "role": "included",
+      "feature_type": "numerical",
+      "description": "Number of usual household members listed in household roster.",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Pass-through numerical count.",
+      "scaling_recommendation": "StandardScaler for linear models."
+    },
+    "state_id": {
+      "source_col": "v024",
+      "domain": "H. Geographic Characteristics",
+      "role": "included",
+      "feature_type": "nominal",
+      "description": "State / Union Territory identifier across 36 Indian administrative units. Retained as a candidate predictive feature because state/UT information can be available during community screening. Its contribution and geographic generalization will be evaluated after the train/validation/test strategy is established.",
+      "missingness_type": "none",
+      "missingness_strategy": "None (0% missing).",
+      "encoding_strategy": "Nominal categorical variables will initially be represented using one-hot encoding within a leakage-safe preprocessing pipeline. Alternative encodings may be evaluated after train/validation/test splitting and must be fitted exclusively on training data.",
+      "scaling_recommendation": "None."
+    }
+  },
+  "excluded_variables_registry": {
+    "hw70": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Raw continuous HAZ; mathematical basis for stunting target."
+    },
+    "hw71": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Raw continuous WAZ; mathematical basis for underweight target."
+    },
+    "hw72": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Raw continuous WHZ; mathematical basis for wasting target."
+    },
+    "hw73": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Raw continuous BMI z-score; mathematical derivative of wasting/thinness."
+    },
+    "hw70_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Cleaned HAZ z-score used for ground-truth label generation."
+    },
+    "hw71_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Cleaned WAZ z-score used for ground-truth label generation."
+    },
+    "hw72_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Cleaned WHZ z-score used for ground-truth label generation."
+    },
+    "hw73_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Cleaned BMI-for-age z-score."
+    },
+    "hw2": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage / Scenario A constraint: Physical child weight measurement (kg) unavailable in scale-free pre-screening."
+    },
+    "hw3": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage / Scenario A constraint: Physical child length/height measurement (cm) unavailable in stadiometer-free pre-screening."
+    },
+    "hw2_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Scaled child weight in kg."
+    },
+    "hw3_clean": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Scaled child height in cm."
+    },
+    "hw4": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Height/age percentile (direct derivative of hw70)."
+    },
+    "hw5": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: NCHS Height/age standard deviation."
+    },
+    "hw6": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Height/age percent of reference median."
+    },
+    "hw7": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Weight/age percentile (direct derivative of hw71)."
+    },
+    "hw8": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: NCHS Weight/age standard deviation."
+    },
+    "hw9": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Weight/age percent of reference median."
+    },
+    "hw10": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Weight/height percentile (direct derivative of hw72)."
+    },
+    "hw11": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: NCHS Weight/height standard deviation."
+    },
+    "hw12": {
+      "domain": "Child Anthropometry",
+      "reason": "Target leakage: Weight/height percent of reference median."
+    },
+    "hw13": {
+      "domain": "Child Anthropometry",
+      "reason": "Post-outcome audit variable: Reason anthropometric measurement was not taken."
+    },
+    "stunting": {
+      "domain": "Clinical Targets",
+      "reason": "Target variable (outcome label y)."
+    },
+    "underweight": {
+      "domain": "Clinical Targets",
+      "reason": "Target variable (outcome label y)."
+    },
+    "wasting": {
+      "domain": "Clinical Targets",
+      "reason": "Target variable (outcome label y)."
+    },
+    "stunting_severe": {
+      "domain": "Clinical Targets",
+      "reason": "Severe target variable (outcome label y)."
+    },
+    "underweight_severe": {
+      "domain": "Clinical Targets",
+      "reason": "Severe target variable (outcome label y)."
+    },
+    "wasting_severe": {
+      "domain": "Clinical Targets",
+      "reason": "Severe target variable (outcome label y)."
+    },
+    "eligible_stunting": {
+      "domain": "Cohort Audit",
+      "reason": "Eligibility cohort selection flag."
+    },
+    "eligible_underweight": {
+      "domain": "Cohort Audit",
+      "reason": "Eligibility cohort selection flag."
+    },
+    "eligible_wasting": {
+      "domain": "Cohort Audit",
+      "reason": "Eligibility cohort selection flag."
+    },
+    "eligible_complete_unified": {
+      "domain": "Cohort Audit",
+      "reason": "Eligibility cohort selection flag."
+    },
+    "hw57": {
+      "domain": "Child Health",
+      "reason": "Invasive clinical test: Child hemoglobin/anemia requires capillary blood finger-prick and HemoCue photometer (not available during routine ASHA community pre-screening; 16.91% missing)."
+    },
+    "v457": {
+      "domain": "Maternal Characteristics",
+      "reason": "Invasive clinical test: Maternal hemoglobin/anemia requires capillary blood collection (3.65% missing)."
+    },
+    "v701": {
+      "domain": "Maternal Characteristics",
+      "reason": "High missingness (84.76%): Partner education asked only for married sub-roster in KR file."
+    },
+    "v701_clean": {
+      "domain": "Maternal Characteristics",
+      "reason": "High missingness (84.82%): Cleaned partner education."
+    },
+    "v714": {
+      "domain": "Maternal Characteristics",
+      "reason": "High missingness (84.74%): Mother employment status asked only for sub-sample of mothers in KR file."
+    },
+    "m4_completed_months": {
+      "domain": "Child Feeding",
+      "reason": "Structural non-applicability (67.87%): Completed breastfeeding duration is undefined for 106,538 actively nursing children (code 95). Replaced by still_breastfeeding indicator."
+    },
+    "m4_censored_months": {
+      "domain": "Child Feeding",
+      "reason": "Survival analysis variable: Right-censored duration at current age. Retained for survival analysis, excluded from primary tabular classifier."
+    },
+    "b5": {
+      "domain": "Child Demographics",
+      "reason": "Constant in cohort: Child alive indicator (constant 1 in living under-5 research population)."
+    },
+    "b8": {
+      "domain": "Child Demographics",
+      "reason": "Redundant coarse granularity: Child age in completed single years (hw1 age in months provides superior resolution)."
+    },
+    "m19": {
+      "domain": "Birth Characteristics",
+      "reason": "Redundant raw variable: Replaced by cleaned birth_weight_kg (0.5 to 6.0 kg) and birth_weight_missing indicator."
+    },
+    "m18": {
+      "domain": "Birth Characteristics",
+      "reason": "Redundant raw variable: Replaced by cleaned m18_clean (special codes removed)."
+    },
+    "m14": {
+      "domain": "Maternal Healthcare",
+      "reason": "Redundant raw variable: Replaced by cleaned m14_clean."
+    },
+    "v445": {
+      "domain": "Maternal Characteristics",
+      "reason": "Redundant raw variable: Replaced by cleaned v445_clean."
+    },
+    "s116": {
+      "domain": "Social & Cultural",
+      "reason": "Redundant raw variable: Replaced by cleaned caste_clean."
+    },
+    "h11": {
+      "domain": "Child Morbidity",
+      "reason": "Redundant raw variable: Replaced by binary diarrhea_recent."
+    },
+    "h22": {
+      "domain": "Child Morbidity",
+      "reason": "Redundant raw variable: Replaced by binary fever_recent."
+    },
+    "h31": {
+      "domain": "Child Morbidity",
+      "reason": "Redundant raw variable: Replaced by binary cough_recent."
+    },
+    "v404": {
+      "domain": "Child Feeding",
+      "reason": "Redundant raw variable: Replaced by validated still_breastfeeding indicator."
+    },
+    "m4": {
+      "domain": "Child Feeding",
+      "reason": "Redundant raw variable: Replaced by still_breastfeeding indicator."
+    },
+    "sdist": {
+      "domain": "Geographic / Regional",
+      "reason": "High cardinality (707 districts): Risk of severe geographic memorization/overfitting in tree models; retained for subgroup audit."
+    },
+    "v001": {
+      "domain": "Survey Design",
+      "reason": "Survey cluster identifier / PSU; causes arbitrary spatial cluster memorization."
+    },
+    "v002": {
+      "domain": "Survey Design",
+      "reason": "Household administrative identifier number within cluster."
+    },
+    "v003": {
+      "domain": "Survey Design",
+      "reason": "Respondent line number in household schedule."
+    },
+    "v005": {
+      "domain": "Survey Design",
+      "reason": "Sampling probability weight; not an intrinsic child risk predictor. Including it induces model to learn survey selection artifacts."
+    },
+    "sample_weight": {
+      "domain": "Survey Design",
+      "reason": "Scaled sampling weight (v005 / 1,000,000); strictly reserved for weighted evaluation."
+    },
+    "v021": {
+      "domain": "Survey Design",
+      "reason": "Primary sampling unit (PSU) code for complex survey variance estimation."
+    },
+    "v022": {
+      "domain": "Survey Design",
+      "reason": "Sample strata code for complex survey variance estimation."
+    },
+    "household_head_female": {
+      "domain": "Socially Sensitive Attributes",
+      "reason": "The final Scenario-A feature set excludes selected socially sensitive household and demographic attributes to reduce reliance on sensitive characteristics in the screening model and simplify community pre-screening input requirements. Note that removing sensitive predictors does not by itself establish fairness or absence of bias."
+    },
+    "caste_category": {
+      "domain": "Socially Sensitive Attributes",
+      "reason": "The final Scenario-A feature set excludes selected socially sensitive household and demographic attributes to reduce reliance on sensitive characteristics in the screening model and simplify community pre-screening input requirements. Note that removing sensitive predictors does not by itself establish fairness or absence of bias."
+    },
+    "religion_category": {
+      "domain": "Socially Sensitive Attributes",
+      "reason": "The final Scenario-A feature set excludes selected socially sensitive household and demographic attributes to reduce reliance on sensitive characteristics in the screening model and simplify community pre-screening input requirements. Note that removing sensitive predictors does not by itself establish fairness or absence of bias."
+    },
+    "mother_education_level": {
+      "domain": "Socially Sensitive Attributes",
+      "reason": "The final Scenario-A feature set excludes selected socially sensitive household and demographic attributes to reduce reliance on sensitive characteristics in the screening model and simplify community pre-screening input requirements. Note that removing sensitive predictors does not by itself establish fairness or absence of bias."
+    }
+  },
+  "missing_value_strategy": {
+    "core_principle": "No global dropna; principled imputation strictly fitted on training split later.",
+    "structural_firstborn": "is_firstborn flag preserves 100% of sample without dropping firstborn children; preceding_birth_interval_months imputed with training median.",
+    "unweighed_births": "birth_weight_missing flag preserves 100% of sample without dropping home births; birth_weight_kg imputed with training median.",
+    "unmeasured_maternal_bmi": "mother_bmi_missing flag preserves 100% of sample; mother_bmi imputed with training median.",
+    "unrecorded_anc": "anc_visits_missing flag preserves 100% of sample; anc_visits_count imputed with training median.",
+    "categorical_missingness": "Mode imputation for binary morbidity symptoms."
+  },
+  "encoding_strategy": {
+    "binary_features": "0/1 integer indicator (child_sex_male, is_rural, has_electricity, clean_cooking_fuel, etc.)",
+    "ordinal_features": "Integer rank encoding (wealth_quintile: 1-5, birth_size_ordinal: 1-5)",
+    "nominal_features": "One-hot encoding for nominal categories (5 categorical features in v2).",
+    "high_cardinality_district": "sdist (707 districts) excluded from baseline features to prevent severe overfitting/memorization."
+  },
+  "scaling_strategy": {
+    "tree_models": "No scaling required for Random Forest, XGBoost, LightGBM, CatBoost.",
+    "linear_models": "StandardScaler fitted strictly on training split for Logistic Regression baseline."
+  }
+}

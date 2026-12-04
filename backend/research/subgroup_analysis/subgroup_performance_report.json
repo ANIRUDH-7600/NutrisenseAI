@@ -1,0 +1,458 @@
+{
+  "stunting": [
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "00_05_mo",
+      "sample_size": 2951,
+      "prevalence_pct": 24.4,
+      "roc_auc": 0.6262,
+      "recall": 0.0917,
+      "precision": 0.4925,
+      "f1_score": 0.1546
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "06_11_mo",
+      "sample_size": 2960,
+      "prevalence_pct": 26.62,
+      "roc_auc": 0.6135,
+      "recall": 0.1104,
+      "precision": 0.3955,
+      "f1_score": 0.1726
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "12_23_mo",
+      "sample_size": 6078,
+      "prevalence_pct": 39.78,
+      "roc_auc": 0.656,
+      "recall": 0.7159,
+      "precision": 0.4854,
+      "f1_score": 0.5785
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "24_35_mo",
+      "sample_size": 6144,
+      "prevalence_pct": 37.73,
+      "roc_auc": 0.6611,
+      "recall": 0.7006,
+      "precision": 0.4762,
+      "f1_score": 0.567
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "36_47_mo",
+      "sample_size": 6243,
+      "prevalence_pct": 38.7,
+      "roc_auc": 0.6635,
+      "recall": 0.7235,
+      "precision": 0.4868,
+      "f1_score": 0.582
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "48_59_mo",
+      "sample_size": 6509,
+      "prevalence_pct": 35.38,
+      "roc_auc": 0.6641,
+      "recall": 0.6305,
+      "precision": 0.4673,
+      "f1_score": 0.5368
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Female",
+      "sample_size": 14875,
+      "prevalence_pct": 34.08,
+      "roc_auc": 0.6738,
+      "recall": 0.6085,
+      "precision": 0.4773,
+      "f1_score": 0.5349
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Male",
+      "sample_size": 16010,
+      "prevalence_pct": 36.81,
+      "roc_auc": 0.659,
+      "recall": 0.6148,
+      "precision": 0.479,
+      "f1_score": 0.5385
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Urban",
+      "sample_size": 6256,
+      "prevalence_pct": 29.67,
+      "roc_auc": 0.6568,
+      "recall": 0.375,
+      "precision": 0.4652,
+      "f1_score": 0.4153
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Rural",
+      "sample_size": 24629,
+      "prevalence_pct": 36.98,
+      "roc_auc": 0.6649,
+      "recall": 0.6602,
+      "precision": 0.4797,
+      "f1_score": 0.5557
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 1",
+      "sample_size": 8296,
+      "prevalence_pct": 45.2,
+      "roc_auc": 0.6498,
+      "recall": 0.848,
+      "precision": 0.5136,
+      "f1_score": 0.6397
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 2",
+      "sample_size": 7376,
+      "prevalence_pct": 38.6,
+      "roc_auc": 0.6326,
+      "recall": 0.7007,
+      "precision": 0.4622,
+      "f1_score": 0.557
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 3",
+      "sample_size": 5971,
+      "prevalence_pct": 34.13,
+      "roc_auc": 0.6301,
+      "recall": 0.5147,
+      "precision": 0.4432,
+      "f1_score": 0.4763
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 4",
+      "sample_size": 5126,
+      "prevalence_pct": 27.33,
+      "roc_auc": 0.6332,
+      "recall": 0.2755,
+      "precision": 0.4182,
+      "f1_score": 0.3322
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 5",
+      "sample_size": 4116,
+      "prevalence_pct": 22.52,
+      "roc_auc": 0.6298,
+      "recall": 0.1057,
+      "precision": 0.4261,
+      "f1_score": 0.1694
+    }
+  ],
+  "underweight": [
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "00_05_mo",
+      "sample_size": 3169,
+      "prevalence_pct": 27.07,
+      "roc_auc": 0.6671,
+      "recall": 0.5385,
+      "precision": 0.3889,
+      "f1_score": 0.4516
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "06_11_mo",
+      "sample_size": 3063,
+      "prevalence_pct": 25.3,
+      "roc_auc": 0.6669,
+      "recall": 0.489,
+      "precision": 0.3716,
+      "f1_score": 0.4223
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "12_23_mo",
+      "sample_size": 6216,
+      "prevalence_pct": 30.5,
+      "roc_auc": 0.6893,
+      "recall": 0.6582,
+      "precision": 0.429,
+      "f1_score": 0.5195
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "24_35_mo",
+      "sample_size": 6235,
+      "prevalence_pct": 32.78,
+      "roc_auc": 0.6839,
+      "recall": 0.7236,
+      "precision": 0.4365,
+      "f1_score": 0.5446
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "36_47_mo",
+      "sample_size": 6300,
+      "prevalence_pct": 31.4,
+      "roc_auc": 0.6811,
+      "recall": 0.725,
+      "precision": 0.4084,
+      "f1_score": 0.5225
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "48_59_mo",
+      "sample_size": 6548,
+      "prevalence_pct": 32.41,
+      "roc_auc": 0.6673,
+      "recall": 0.7187,
+      "precision": 0.4147,
+      "f1_score": 0.526
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Female",
+      "sample_size": 15179,
+      "prevalence_pct": 29.44,
+      "roc_auc": 0.686,
+      "recall": 0.654,
+      "precision": 0.4104,
+      "f1_score": 0.5043
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Male",
+      "sample_size": 16352,
+      "prevalence_pct": 31.83,
+      "roc_auc": 0.6747,
+      "recall": 0.6926,
+      "precision": 0.4205,
+      "f1_score": 0.5233
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Urban",
+      "sample_size": 6407,
+      "prevalence_pct": 25.19,
+      "roc_auc": 0.6746,
+      "recall": 0.456,
+      "precision": 0.3946,
+      "f1_score": 0.4231
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Rural",
+      "sample_size": 25124,
+      "prevalence_pct": 32.08,
+      "roc_auc": 0.6776,
+      "recall": 0.7186,
+      "precision": 0.4188,
+      "f1_score": 0.5292
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 1",
+      "sample_size": 8464,
+      "prevalence_pct": 40.08,
+      "roc_auc": 0.6522,
+      "recall": 0.8844,
+      "precision": 0.4437,
+      "f1_score": 0.5909
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 2",
+      "sample_size": 7535,
+      "prevalence_pct": 32.75,
+      "roc_auc": 0.6624,
+      "recall": 0.7512,
+      "precision": 0.4082,
+      "f1_score": 0.529
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 3",
+      "sample_size": 6100,
+      "prevalence_pct": 28.92,
+      "roc_auc": 0.6405,
+      "recall": 0.5754,
+      "precision": 0.3775,
+      "f1_score": 0.4559
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 4",
+      "sample_size": 5231,
+      "prevalence_pct": 24.32,
+      "roc_auc": 0.6606,
+      "recall": 0.4104,
+      "precision": 0.3907,
+      "f1_score": 0.4003
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 5",
+      "sample_size": 4201,
+      "prevalence_pct": 18.5,
+      "roc_auc": 0.6684,
+      "recall": 0.175,
+      "precision": 0.3736,
+      "f1_score": 0.2384
+    }
+  ],
+  "wasting": [
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "00_05_mo",
+      "sample_size": 2778,
+      "prevalence_pct": 24.73,
+      "roc_auc": 0.5587,
+      "recall": 0.952,
+      "precision": 0.252,
+      "f1_score": 0.3985
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "06_11_mo",
+      "sample_size": 2931,
+      "prevalence_pct": 21.39,
+      "roc_auc": 0.6107,
+      "recall": 0.8325,
+      "precision": 0.2381,
+      "f1_score": 0.3703
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "12_23_mo",
+      "sample_size": 5999,
+      "prevalence_pct": 19.75,
+      "roc_auc": 0.6098,
+      "recall": 0.7561,
+      "precision": 0.2327,
+      "f1_score": 0.3558
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "24_35_mo",
+      "sample_size": 6026,
+      "prevalence_pct": 18.65,
+      "roc_auc": 0.6134,
+      "recall": 0.6744,
+      "precision": 0.2304,
+      "f1_score": 0.3435
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "36_47_mo",
+      "sample_size": 6118,
+      "prevalence_pct": 16.3,
+      "roc_auc": 0.6175,
+      "recall": 0.4985,
+      "precision": 0.2188,
+      "f1_score": 0.3042
+    },
+    {
+      "dimension": "Age Bracket",
+      "subgroup": "48_59_mo",
+      "sample_size": 6359,
+      "prevalence_pct": 15.96,
+      "roc_auc": 0.64,
+      "recall": 0.4936,
+      "precision": 0.2294,
+      "f1_score": 0.3132
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Female",
+      "sample_size": 14569,
+      "prevalence_pct": 17.78,
+      "roc_auc": 0.6271,
+      "recall": 0.6461,
+      "precision": 0.2278,
+      "f1_score": 0.3368
+    },
+    {
+      "dimension": "Child Sex",
+      "subgroup": "Male",
+      "sample_size": 15642,
+      "prevalence_pct": 19.46,
+      "roc_auc": 0.6169,
+      "recall": 0.7076,
+      "precision": 0.2385,
+      "f1_score": 0.3567
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Urban",
+      "sample_size": 6122,
+      "prevalence_pct": 17.46,
+      "roc_auc": 0.6135,
+      "recall": 0.5847,
+      "precision": 0.2272,
+      "f1_score": 0.3272
+    },
+    {
+      "dimension": "Residential Setting",
+      "subgroup": "Rural",
+      "sample_size": 24089,
+      "prevalence_pct": 18.95,
+      "roc_auc": 0.6248,
+      "recall": 0.7015,
+      "precision": 0.235,
+      "f1_score": 0.352
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 1",
+      "sample_size": 8100,
+      "prevalence_pct": 21.62,
+      "roc_auc": 0.6102,
+      "recall": 0.8093,
+      "precision": 0.2458,
+      "f1_score": 0.3771
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 2",
+      "sample_size": 7224,
+      "prevalence_pct": 19.05,
+      "roc_auc": 0.6194,
+      "recall": 0.6991,
+      "precision": 0.2314,
+      "f1_score": 0.3477
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 3",
+      "sample_size": 5840,
+      "prevalence_pct": 18.3,
+      "roc_auc": 0.6037,
+      "recall": 0.6249,
+      "precision": 0.2256,
+      "f1_score": 0.3315
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 4",
+      "sample_size": 5005,
+      "prevalence_pct": 17.26,
+      "roc_auc": 0.6201,
+      "recall": 0.5938,
+      "precision": 0.2363,
+      "f1_score": 0.3381
+    },
+    {
+      "dimension": "Wealth Quintile",
+      "subgroup": "Quintile 5",
+      "sample_size": 4042,
+      "prevalence_pct": 14.23,
+      "roc_auc": 0.6401,
+      "recall": 0.4661,
+      "precision": 0.2017,
+      "f1_score": 0.2815
+    }
+  ]
+}

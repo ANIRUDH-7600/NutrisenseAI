@@ -1,0 +1,66 @@
+{
+  "total_records": 221263,
+  "stunting_stats": {
+    "valid_count": 206025,
+    "missing_count": 15238,
+    "positive_count": 73072,
+    "negative_count": 132953,
+    "prevalence_pct": 35.47,
+    "negative_pct": 64.53,
+    "imbalance_ratio": 1.82,
+    "severe_positive_count": 31518,
+    "severe_prevalence_pct": 15.3,
+    "severe_imbalance_ratio": 5.54
+  },
+  "underweight_stats": {
+    "valid_count": 210524,
+    "missing_count": 10739,
+    "positive_count": 65043,
+    "negative_count": 145481,
+    "prevalence_pct": 30.9,
+    "negative_pct": 69.1,
+    "imbalance_ratio": 2.24,
+    "severe_positive_count": 21735,
+    "severe_prevalence_pct": 10.32,
+    "severe_imbalance_ratio": 8.69
+  },
+  "wasting_stats": {
+    "valid_count": 201687,
+    "missing_count": 19576,
+    "positive_count": 37553,
+    "negative_count": 164134,
+    "prevalence_pct": 18.62,
+    "negative_pct": 81.38,
+    "imbalance_ratio": 4.37,
+    "severe_positive_count": 15332,
+    "severe_prevalence_pct": 7.6,
+    "severe_imbalance_ratio": 12.15
+  },
+  "overlap_counts": {
+    "unified_cohort_total": 198802,
+    "none_healthy": 96055,
+    "stunting_only": 31678,
+    "underweight_only": 4169,
+    "wasting_only": 12768,
+    "stunting_and_underweight_only": 30043,
+    "stunting_and_wasting_only": 0,
+    "underweight_and_wasting_only": 14463,
+    "all_three": 9626
+  },
+  "overlap_percentages": {
+    "none_healthy": 48.32,
+    "stunting_only": 15.93,
+    "underweight_only": 2.1,
+    "wasting_only": 6.42,
+    "stunting_and_underweight_only": 15.11,
+    "stunting_and_wasting_only": 0.0,
+    "underweight_and_wasting_only": 7.28,
+    "all_three": 4.84
+  },
+  "boundary_audit": {
+    "stunting_exact_neg2_is_zero": true,
+    "stunting_exact_neg3_is_zero_in_severe": true,
+    "underweight_exact_neg2_is_zero": true,
+    "wasting_exact_neg2_is_zero": true
+  }
+}

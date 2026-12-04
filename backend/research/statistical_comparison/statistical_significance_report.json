@@ -1,0 +1,41 @@
+{
+  "stunting": {
+    "baseline_val_roc_auc": 0.667,
+    "improved_val_roc_auc": 0.667,
+    "observed_delta_auc": -7e-05,
+    "bootstrap_95_ci_delta": [
+      -0.00086,
+      0.00067
+    ],
+    "empirical_p_value": 0.557,
+    "statistically_significant_at_005": false,
+    "practically_meaningful": false,
+    "scientific_verdict": "Negligible/Marginal difference; 95% CI includes or touches zero. The tiny difference is consistent with sampling noise."
+  },
+  "underweight": {
+    "baseline_val_roc_auc": 0.6804,
+    "improved_val_roc_auc": 0.6806,
+    "observed_delta_auc": 0.00021,
+    "bootstrap_95_ci_delta": [
+      -0.00069,
+      0.00106
+    ],
+    "empirical_p_value": 0.344,
+    "statistically_significant_at_005": false,
+    "practically_meaningful": false,
+    "scientific_verdict": "Negligible/Marginal difference; 95% CI includes or touches zero. The tiny difference is consistent with sampling noise."
+  },
+  "wasting": {
+    "baseline_val_roc_auc": 0.6219,
+    "improved_val_roc_auc": 0.6224,
+    "observed_delta_auc": 0.00051,
+    "bootstrap_95_ci_delta": [
+      -0.00101,
+      0.00213
+    ],
+    "empirical_p_value": 0.253,
+    "statistically_significant_at_005": false,
+    "practically_meaningful": false,
+    "scientific_verdict": "Negligible/Marginal difference; 95% CI includes or touches zero. The tiny difference is consistent with sampling noise."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "stunting": {
+    "confusion_counts": {
+      "tp": 6708,
+      "fp": 7320,
+      "fn": 4255,
+      "tn": 12602
+    },
+    "feature_profiles": {
+      "mother_bmi": {
+        "true_positive_mean": 20.36,
+        "false_positive_mean": 20.57,
+        "false_negative_mean": 22.65,
+        "true_negative_mean": 23.15
+      },
+      "wealth_quintile": {
+        "true_positive_mean": 1.84,
+        "false_positive_mean": 1.97,
+        "false_negative_mean": 3.16,
+        "true_negative_mean": 3.32
+      },
+      "birth_weight_kg": {
+        "true_positive_mean": 2.6,
+        "false_positive_mean": 2.65,
+        "false_negative_mean": 2.91,
+        "true_negative_mean": 2.98
+      },
+      "child_age_months": {
+        "true_positive_mean": 34.53,
+        "false_positive_mean": 34.46,
+        "false_negative_mean": 26.35,
+        "true_negative_mean": 26.18
+      },
+      "anc_visits_count": {
+        "true_positive_mean": 4.07,
+        "false_positive_mean": 4.24,
+        "false_negative_mean": 5.33,
+        "true_negative_mean": 5.66
+      },
+      "household_size": {
+        "true_positive_mean": 6.36,
+        "false_positive_mean": 6.36,
+        "false_negative_mean": 6.18,
+        "true_negative_mean": 6.14
+      }
+    },
+    "pathology_interpretation": {
+      "false_positives": "Children residing in impoverished or high-vulnerability households where the mother has low BMI and limited ANC, but the child is not clinically malnourished (reflecting maternal buffering / positive deviance).",
+      "false_negatives": "Children residing in wealthier or urban households where sanitary and maternal metrics appear favorable, yet the child experienced subclinical infection, low birth weight, or unobserved nutrient malabsorption."
+    }
+  },
+  "underweight": {
+    "confusion_counts": {
+      "tp": 6527,
+      "fp": 9166,
+      "fn": 3146,
+      "tn": 12692
+    },
+    "feature_profiles": {
+      "mother_bmi": {
+        "true_positive_mean": 19.94,
+        "false_positive_mean": 20.36,
+        "false_negative_mean": 23.11,
+        "true_negative_mean": 23.63
+      },
+      "wealth_quintile": {
+        "true_positive_mean": 1.92,
+        "false_positive_mean": 2.02,
+        "false_negative_mean": 3.2,
+        "true_negative_mean": 3.36
+      },
+      "birth_weight_kg": {
+        "true_positive_mean": 2.52,
+        "false_positive_mean": 2.6,
+        "false_negative_mean": 3.0,
+        "true_negative_mean": 3.06
+      },
+      "child_age_months": {
+        "true_positive_mean": 32.52,
+        "false_positive_mean": 32.15,
+        "false_negative_mean": 27.49,
+        "true_negative_mean": 27.04
+      },
+      "anc_visits_count": {
+        "true_positive_mean": 4.37,
+        "false_positive_mean": 4.3,
+        "false_negative_mean": 5.28,
+        "true_negative_mean": 5.68
+      },
+      "household_size": {
+        "true_positive_mean": 6.32,
+        "false_positive_mean": 6.31,
+        "false_negative_mean": 6.18,
+        "true_negative_mean": 6.18
+      }
+    },
+    "pathology_interpretation": {
+      "false_positives": "Children residing in impoverished or high-vulnerability households where the mother has low BMI and limited ANC, but the child is not clinically malnourished (reflecting maternal buffering / positive deviance).",
+      "false_negatives": "Children residing in wealthier or urban households where sanitary and maternal metrics appear favorable, yet the child experienced subclinical infection, low birth weight, or unobserved nutrient malabsorption."
+    }
+  },
+  "wasting": {
+    "confusion_counts": {
+      "tp": 3828,
+      "fp": 12555,
+      "fn": 1807,
+      "tn": 12021
+    },
+    "feature_profiles": {
+      "mother_bmi": {
+        "true_positive_mean": 20.24,
+        "false_positive_mean": 20.5,
+        "false_negative_mean": 23.23,
+        "true_negative_mean": 23.6
+      },
+      "wealth_quintile": {
+        "true_positive_mean": 2.28,
+        "false_positive_mean": 2.35,
+        "false_negative_mean": 2.94,
+        "true_negative_mean": 3.05
+      },
+      "birth_weight_kg": {
+        "true_positive_mean": 2.62,
+        "false_positive_mean": 2.66,
+        "false_negative_mean": 2.99,
+        "true_negative_mean": 3.01
+      },
+      "child_age_months": {
+        "true_positive_mean": 23.72,
+        "false_positive_mean": 24.47,
+        "false_negative_mean": 36.08,
+        "true_negative_mean": 36.94
+      },
+      "anc_visits_count": {
+        "true_positive_mean": 4.65,
+        "false_positive_mean": 4.77,
+        "false_negative_mean": 5.43,
+        "true_negative_mean": 5.47
+      },
+      "household_size": {
+        "true_positive_mean": 6.24,
+        "false_positive_mean": 6.16,
+        "false_negative_mean": 6.28,
+        "true_negative_mean": 6.35
+      }
+    },
+    "pathology_interpretation": {
+      "false_positives": "Children residing in impoverished or high-vulnerability households where the mother has low BMI and limited ANC, but the child is not clinically malnourished (reflecting maternal buffering / positive deviance).",
+      "false_negatives": "Children residing in wealthier or urban households where sanitary and maternal metrics appear favorable, yet the child experienced subclinical infection, low birth weight, or unobserved nutrient malabsorption."
+    }
+  }
+}
