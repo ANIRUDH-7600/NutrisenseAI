@@ -259,7 +259,7 @@ export default function ScreeningPage({ onScreeningSuccess }) {
         <div>
           <h1 style={{ marginBottom: '0.25rem' }}>Scenario A: Community Child Screening</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem' }}>
-            Enter non-invasive child, maternal, and household attributes for rapid undernutrition triage.
+            Enter non-invasive child, maternal, and household attributes for risk-based screening support.
           </p>
         </div>
         <div className="action-btn-group">

@@ -22,9 +22,11 @@ from src.api.config import (
     API_VERSION,
     API_DESCRIPTION,
     get_allowed_origins,
+    NUTRISENSE_ENV,
 )
 from src.api.services.screening_service import ScreeningService
-from src.api.routes import health_router, screening_router, metadata_router, auth_router
+from src.api.routes import health_router, screening_router, compat_router, metadata_router, auth_router
+
 
 
 # Configure minimal operational logger (strict privacy: zero feature/body logging)
@@ -57,7 +59,9 @@ async def lifespan(app: FastAPI):
         from src.api.database import init_db, close_db
         await init_db()
     except Exception as e:
-        logger.warning(f"MongoDB initialization skipped or failed: {e}")
+        logger.warning("MongoDB initialization failed (%s).", type(e).__name__)
+        if NUTRISENSE_ENV != "development":
+            raise
 
     yield
 
@@ -200,6 +204,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(screening_router)
+    app.include_router(compat_router)
     app.include_router(metadata_router)
 
     return app

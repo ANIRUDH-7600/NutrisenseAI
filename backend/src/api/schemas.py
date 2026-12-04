@@ -117,7 +117,8 @@ class ChildScreeningRequest(BaseModel):
             "unimproved_surface": "Unimproved_Surface",
             "surface": "Unimproved_Surface"
         }
-        v_norm = norm_map.get(str(v).lower(), str(v))
+        cleaned = re.sub(r"[\s\-]+", "_", str(v).strip().lower())
+        v_norm = norm_map.get(cleaned, str(v).strip())
         if v_norm not in ALLOWED_WATER_TYPES:
             raise ValueError(f"drinking_water_type '{v}' is invalid. Allowed: {sorted(list(ALLOWED_WATER_TYPES))}.")
         return v_norm
@@ -134,7 +135,8 @@ class ChildScreeningRequest(BaseModel):
             "open_defecation_none": "Open_Defecation_None",
             "other": "Other_Facility", "other_facility": "Other_Facility"
         }
-        v_norm = norm_map.get(str(v).lower(), str(v))
+        cleaned = re.sub(r"[\s\-]+", "_", str(v).strip().lower())
+        v_norm = norm_map.get(cleaned, str(v).strip())
         if v_norm not in ALLOWED_TOILET_TYPES:
             raise ValueError(f"sanitation_facility_type '{v}' is invalid. Allowed: {sorted(list(ALLOWED_TOILET_TYPES))}.")
         return v_norm
@@ -260,6 +262,8 @@ class ErrorResponse(BaseModel):
 # ==============================================================================
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
+DEFAULT_USER_ROLE = "health_worker"
+ALLOWED_SELF_REGISTRATION_ROLES = {DEFAULT_USER_ROLE}
 
 
 class UserRegisterRequest(BaseModel):
@@ -270,7 +274,22 @@ class UserRegisterRequest(BaseModel):
     email: str = Field(..., max_length=255, description="Unique account email address.")
     password: str = Field(..., min_length=8, max_length=128, description="Account password (min 8 characters).")
     confirm_password: Optional[str] = Field(None, max_length=128, description="Password confirmation.")
-    role: Optional[str] = Field("health_worker", description="Account authorization role.")
+    role: Optional[str] = Field(DEFAULT_USER_ROLE, description="Account authorization role (restricted to default health_worker on self-registration).")
+
+    @field_validator("role")
+    @classmethod
+    def validate_self_registration_role(cls, v: Optional[str]) -> str:
+        if v is None:
+            return DEFAULT_USER_ROLE
+        normalized = v.strip().lower()
+        if not normalized:
+            return DEFAULT_USER_ROLE
+        if normalized not in ALLOWED_SELF_REGISTRATION_ROLES:
+            raise ValueError(
+                "Clients cannot self-assign elevated or custom roles during registration. "
+                "Elevated roles require authorized administrative provisioning."
+            )
+        return DEFAULT_USER_ROLE
 
     @field_validator("name")
     @classmethod
@@ -343,4 +362,125 @@ class LogoutResponse(BaseModel):
     """Structured response for successful logout and token revocation."""
     success: bool = Field(True, description="Indicates whether logout succeeded.")
     message: str = Field("Successfully logged out.", description="User-facing confirmation message.")
+
+
+# ==============================================================================
+# Phase 8: Explainability, Recommendations & What-If Simulation Schemas
+# ==============================================================================
+
+class ExplainabilityRequest(BaseModel):
+    """Payload for observation-level TreeSHAP feature attribution."""
+    model_config = ConfigDict(extra="ignore")
+    inputs: Dict[str, Any] = Field(..., description="Child screening inputs (30 Scenario-A features).")
+    target: Optional[str] = Field(None, description="Optional target ('stunting', 'underweight', 'wasting'). If omitted, explains all 3.")
+
+
+class ExplainabilityResponse(BaseModel):
+    """Observation-level TreeSHAP explanation response."""
+    success: bool = True
+    overall_risk_level: Optional[str] = None
+    screen_positive_count: Optional[int] = None
+    targets: Optional[Dict[str, Any]] = None
+    # If single target requested:
+    target: Optional[str] = None
+    predicted_probability: Optional[float] = None
+    predicted_probability_pct: Optional[float] = None
+    threshold: Optional[float] = None
+    threshold_pct: Optional[float] = None
+    screen_positive: Optional[bool] = None
+    risk_level: Optional[str] = None
+    model_confidence_pct: Optional[float] = None
+    assessment: Optional[str] = None
+    top_contributing_factors: Optional[List[Dict[str, Any]]] = None
+    risk_increasing_factors: Optional[List[Dict[str, Any]]] = None
+    risk_reducing_factors: Optional[List[Dict[str, Any]]] = None
+    actionable_improvements: Optional[List[Dict[str, Any]]] = None
+    all_features: Optional[List[Dict[str, Any]]] = None
+
+
+ALLOWED_RECOMMENDATION_TARGETS = {"stunting", "underweight", "wasting"}
+
+
+class RecommendationPredictionSummary(BaseModel):
+    """Validated prediction summary passed to the nutrition recommendation engine."""
+    model_config = ConfigDict(extra="ignore")
+    screen_positive: bool = False
+    probability: float = Field(0.0, ge=0.0, le=1.0)
+
+
+class RecommendationRequest(BaseModel):
+    """Payload for personalized nutrition and care recommendations."""
+    model_config = ConfigDict(extra="forbid")
+    inputs: ChildScreeningRequest = Field(..., description="Child screening inputs adhering to Scenario A.")
+    predictions: Optional[Dict[str, RecommendationPredictionSummary]] = Field(
+        None, description="Screening prediction results keyed by stunting, underweight, or wasting."
+    )
+
+    @field_validator("predictions")
+    @classmethod
+    def validate_prediction_targets(
+        cls, v: Optional[Dict[str, RecommendationPredictionSummary]]
+    ) -> Optional[Dict[str, RecommendationPredictionSummary]]:
+        if v is None:
+            return v
+        invalid_targets = set(v.keys()) - ALLOWED_RECOMMENDATION_TARGETS
+        if invalid_targets:
+            raise ValueError(
+                f"Invalid prediction target(s): {sorted(list(invalid_targets))}. "
+                f"Allowed: {sorted(list(ALLOWED_RECOMMENDATION_TARGETS))}."
+            )
+        return v
+
+
+class RecommendationResponse(BaseModel):
+    """Personalized pediatric nutrition and care recommendation response."""
+    success: bool = True
+    disclaimer: str
+    child_profile: Dict[str, Any]
+    malnutrition_risk_summary: Dict[str, Any]
+    daily_targets: Dict[str, Any]
+    nutrient_assessment: List[Dict[str, Any]]
+    dietary_guidance: Dict[str, Any]
+    food_recommendations: List[Dict[str, Any]]
+    top_priorities: List[Dict[str, Any]]
+
+
+class WhatIfRequest(BaseModel):
+    """Payload for What-If scenario counterfactual risk simulation."""
+    model_config = ConfigDict(extra="ignore")
+    original_inputs: Dict[str, Any] = Field(..., description="Original child screening inputs.")
+    scenario_inputs: Dict[str, Any] = Field(..., description="Modified counterfactual inputs.")
+
+
+class WhatIfResponse(BaseModel):
+    """Counterfactual scenario simulation comparative response."""
+    success: bool = True
+    disclaimer: str
+    changed_features: List[Dict[str, Any]]
+    summary: Dict[str, Any]
+    comparisons: Dict[str, Any]
+
+
+class ModelPerformanceResponse(BaseModel):
+    """Research evaluation metrics and algorithmic benchmark response."""
+    success: bool = True
+    dataset_profile: Dict[str, Any]
+    champion_models: Dict[str, Any]
+    benchmark_comparison: List[Dict[str, Any]]
+    evaluation_principles: Dict[str, Any]
+    model_versioning: Optional[Dict[str, Any]] = None
+    before_vs_after_comparison: Optional[List[Dict[str, Any]]] = None
+    candidate_models_benchmark: Optional[List[Dict[str, Any]]] = None
+    calibration_summary: Optional[Dict[str, Any]] = None
+    calibration_analysis: Optional[Dict[str, Any]] = None
+    ablation_study: Optional[List[Dict[str, Any]]] = None
+    threshold_optimization: Optional[Dict[str, Any]] = None
+    subgroup_analysis: Optional[Dict[str, Any]] = None
+    feature_stability: Optional[Dict[str, Any]] = None
+    statistical_significance: Optional[Dict[str, Any]] = None
+    error_analysis: Optional[Dict[str, Any]] = None
+
+
+
+
 

@@ -7,16 +7,23 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import ScreeningPage from './pages/ScreeningPage';
 import ResultsPage from './pages/ResultsPage';
+import ScreeningsHistoryPage from './pages/ScreeningsHistoryPage';
 import AboutPage from './pages/AboutPage';
 import SystemPage from './pages/SystemPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import { saveActiveScreening, loadActiveScreening } from './utils/screeningSession';
 
 export default function App() {
-  const [screeningResult, setScreeningResult] = useState(null);
+  const [screeningSession, setScreeningSession] = useState(() => loadActiveScreening());
 
-  const handleScreeningSuccess = (result) => {
-    setScreeningResult(result);
+  const handleScreeningSuccess = (result, inputPayload = null) => {
+    const nextSession = {
+      result,
+      inputPayload: inputPayload || result?.inputs || null
+    };
+    setScreeningSession(nextSession);
+    saveActiveScreening(nextSession);
   };
 
   return (
@@ -29,7 +36,9 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/screen" element={<ScreeningPage onScreeningSuccess={handleScreeningSuccess} />} />
-              <Route path="/results" element={<ResultsPage screeningResult={screeningResult} />} />
+              <Route path="/results" element={<ResultsPage screeningSession={screeningSession} />} />
+              <Route path="/records" element={<ScreeningsHistoryPage onOpenRecord={handleScreeningSuccess} />} />
+              <Route path="/screenings" element={<ScreeningsHistoryPage onOpenRecord={handleScreeningSuccess} />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/system" element={<SystemPage />} />
               <Route path="/login" element={<LoginPage />} />

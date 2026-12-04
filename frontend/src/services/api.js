@@ -74,6 +74,52 @@ export const apiService = {
   },
 
   /**
+   * Generates observation-level TreeSHAP feature attribution explanations.
+   * @param {Object} inputs - Child screening features
+   * @param {string|null} target - Optional condition: 'stunting' | 'underweight' | 'wasting'
+   */
+  async explainScreening(inputs, target = null) {
+    return request('/api/v1/explain', {
+      method: 'POST',
+      body: JSON.stringify({ inputs, target })
+    });
+  },
+
+  /**
+   * Generates personalized pediatric nutrition recommendations and daily targets.
+   * @param {Object} inputs - Child screening features
+   * @param {Object|null} predictions - Screening prediction results
+   */
+  async getRecommendations(inputs, predictions = null) {
+    return request('/api/v1/recommendations', {
+      method: 'POST',
+      body: JSON.stringify({ inputs, predictions })
+    });
+  },
+
+  /**
+   * Simulates counterfactual What-If scenario interventions on identical ML models.
+   * @param {Object} originalInputs - Original child screening features
+   * @param {Object} scenarioInputs - Modified scenario features
+   */
+  async simulateWhatIf(originalInputs, scenarioInputs) {
+    return request('/api/v1/what-if', {
+      method: 'POST',
+      body: JSON.stringify({
+        original_inputs: originalInputs,
+        scenario_inputs: scenarioInputs
+      })
+    });
+  },
+
+  /**
+   * Retrieves research-grade model evaluation metrics, benchmark tables, and confusion matrices.
+   */
+  async getModelPerformance() {
+    return request('/api/v1/model/performance');
+  },
+
+  /**
    * Service liveness check.
    */
   async getHealth() {
@@ -147,17 +193,6 @@ export const apiService = {
     return request('/api/v1/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials)
-    });
-  },
-
-  /**
-   * Authenticates user via Google SSO.
-   * @param {Object} payload - { token, email, name }
-   */
-  async googleLogin(payload = {}) {
-    return request('/api/v1/auth/google', {
-      method: 'POST',
-      body: JSON.stringify(payload)
     });
   },
 

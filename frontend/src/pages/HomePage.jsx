@@ -20,7 +20,7 @@ const FLASHCARDS = [
         Stunting is the process by which chronic recurrent illness and adverse household environment restrict <mark className="paper-highlight">linear growth</mark> (HAZ &lt; -2 SD). Non-invasive ML markers detect early biological faltering before physical stadiometers or calibrated scales are accessible.
       </>
     ),
-    figureCaption: 'Fig. 4.2 LightGBM calibrated decision boundary (\u03c4 = 0.35)',
+    figureCaption: 'Fig. 4.2 LightGBM validation-derived operational threshold (\u03c4 = 0.36)',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -30,7 +30,7 @@ const FLASHCARDS = [
       </svg>
     ),
     grounding: 'Grounded in • India NFHS-5',
-    category: 'Scenario A Triage'
+    category: 'Scenario A Pre-Screening'
   },
   {
     id: 'case_02',
@@ -42,7 +42,7 @@ const FLASHCARDS = [
         Underweight reflects <mark className="paper-highlight">composite depletion</mark> (WAZ &lt; -2 SD) spanning acute wasting and cumulative linear growth faltering. Scenario-A models evaluate maternal BMI, birth size, feeding history, and wealth quintiles to identify metabolic deficit early.
       </>
     ),
-    figureCaption: 'Fig. 4.3 Composite dual-deficit risk density curve (\u03c4 = 0.31)',
+    figureCaption: 'Fig. 4.3 Composite dual-deficit risk density curve (\u03c4 = 0.30)',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -61,10 +61,10 @@ const FLASHCARDS = [
     question: 'Why evaluate wasting through recent morbidity?',
     answer: (
       <>
-        Wasting represents <mark className="paper-highlight">acute tissue loss</mark> (WHZ &lt; -2 SD) frequently triggered by recent episodes of diarrhea, fever, or food shock. Early non-invasive detection signals immediate clinical vulnerability requiring urgent medical triage.
+        Wasting represents <mark className="paper-highlight">acute tissue loss</mark> (WHZ &lt; -2 SD) and is associated with recent episodes of diarrhea, fever, or food shock. This non-invasive model provides a screening-support signal for risk-based prioritization.
       </>
     ),
-    figureCaption: 'Fig. 4.4 Acute shock referral cut-point (\u03c4 = 0.17)',
+    figureCaption: 'Fig. 4.4 Validation-derived operational threshold (\u03c4 = 0.17)',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -74,7 +74,7 @@ const FLASHCARDS = [
       </svg>
     ),
     grounding: 'Grounded in • India NFHS-5',
-    category: 'Acute Referral Protocol'
+    category: 'Risk-Based Screening Support'
   },
   {
     id: 'case_04',
@@ -140,7 +140,7 @@ export default function HomePage() {
 
           <div className="supported-desc-group">
             <p className="supported-desc-line">Screen childhood undernutrition across your community without physical scales.</p>
-            <p className="supported-desc-line">Trace risk back to calibrated physiological and household etiology.</p>
+            <p className="supported-desc-line">Explore offline SHAP-based model interpretability analysis.</p>
           </div>
 
           <Link to="/screen" className="btn-open-smart">
@@ -386,7 +386,7 @@ export default function HomePage() {
             </div>
 
             <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
-              Acute Tissue Loss & Triage.
+              Acute Tissue Loss & Screening Support.
             </h3>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.55', marginBottom: '1.25rem' }}>
               Identifies rapid weight loss and severe acute vulnerability, frequently triggered by recent diarrhea, fever, or food shock.

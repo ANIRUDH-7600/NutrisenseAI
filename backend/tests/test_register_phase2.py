@@ -314,3 +314,82 @@ def test_concurrent_duplicate_key_error_handled(client):
         })
         assert res.status_code == 409
         assert res.json()["error"]["code"] == "EMAIL_ALREADY_EXISTS"
+
+
+def test_registration_omitted_and_ordinary_role_assigns_health_worker(client, mock_user_db):
+    """Verify omitted and ordinary role inputs both assign default 'health_worker' role."""
+    mock_db, stored_users = mock_user_db
+
+    with patch("src.api.database._db", mock_db), patch("src.api.database._is_connected", True):
+        res_omitted = client.post("/api/v1/auth/register", json={
+            "name": "Omitted Role Worker",
+            "email": "omitted.role@clinic.org",
+            "password": "Password123!",
+            "confirm_password": "Password123!",
+        })
+        assert res_omitted.status_code == 201
+        assert res_omitted.json()["role"] == "health_worker"
+        assert stored_users["omitted.role@clinic.org"]["role"] == "health_worker"
+
+        res_ordinary = client.post("/api/v1/auth/register", json={
+            "name": "Ordinary Role Worker",
+            "email": "ordinary.role@clinic.org",
+            "password": "Password123!",
+            "confirm_password": "Password123!",
+            "role": "  Health_Worker ",
+        })
+        assert res_ordinary.status_code == 201
+        assert res_ordinary.json()["role"] == "health_worker"
+        assert stored_users["ordinary.role@clinic.org"]["role"] == "health_worker"
+
+
+@pytest.mark.parametrize("elevated_role", ["admin", "administrator", "superuser", "root", "system_admin"])
+def test_registration_rejects_privileged_client_supplied_roles(client, mock_user_db, elevated_role):
+    """Verify public registration rejects attempts to self-assign elevated or custom roles."""
+    mock_db, stored_users = mock_user_db
+    email = f"escalate.{elevated_role}@clinic.org"
+
+    with patch("src.api.database._db", mock_db), patch("src.api.database._is_connected", True):
+        res = client.post("/api/v1/auth/register", json={
+            "name": "Privilege Escalation Attempt",
+            "email": email,
+            "password": "Password123!",
+            "confirm_password": "Password123!",
+            "role": elevated_role,
+        })
+        assert res.status_code == 422
+        assert email not in stored_users
+        mock_db.users.insert_one.assert_not_called()
+
+
+def test_create_user_blocks_privileged_role_without_admin_flag(mock_user_db):
+    """Verify database create_user rejects privileged roles unless allow_privileged_role=True."""
+    import asyncio
+    from src.api.database import create_user
+
+    mock_db, stored_users = mock_user_db
+
+    async def run():
+        with patch("src.api.database._db", mock_db), patch("src.api.database._is_connected", True):
+            with pytest.raises(ValueError, match="Elevated roles"):
+                await create_user({
+                    "name": "Blocked Admin",
+                    "email": "blocked.admin@clinic.org",
+                    "password_hash": "$2b$12$fakehash",
+                    "role": "administrator",
+                })
+            assert "blocked.admin@clinic.org" not in stored_users
+
+            admin_doc = await create_user(
+                {
+                    "name": "Provisioned Admin",
+                    "email": "provisioned.admin@clinic.org",
+                    "password_hash": "$2b$12$fakehash",
+                    "role": "administrator",
+                },
+                allow_privileged_role=True,
+            )
+            assert admin_doc["role"] == "administrator"
+            assert stored_users["provisioned.admin@clinic.org"]["role"] == "administrator"
+
+    asyncio.run(run())

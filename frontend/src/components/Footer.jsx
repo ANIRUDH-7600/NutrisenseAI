@@ -26,7 +26,7 @@ export default function Footer() {
         </div>
         <p style={{ maxWidth: '780px', color: 'var(--text-muted)', fontSize: '0.825rem' }}>
           Trained on India National Family Health Survey (NFHS-5, 2019–21). Configured exclusively for
-          Scenario A community pre-screening triage. Direct anthropometric outcome variables are
+          Scenario A community pre-screening support. Direct anthropometric outcome variables are
           strictly isolated. No DHS microdata is bundled, accessed, or exposed at runtime.
         </p>
         <div style={{ fontSize: '0.775rem', color: 'var(--text-subtle)' }}>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Eye, EyeOff, X, Check, ArrowLeft, ChevronRight, User, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, X, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthModal() {
@@ -9,8 +9,7 @@ export default function AuthModal() {
     setAuthModalMode,
     closeAuthModal,
     login,
-    register,
-    googleLogin
+    register
   } = useAuth();
 
   const [email, setEmail] = useState('');
@@ -20,9 +19,6 @@ export default function AuthModal() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [showGoogleChooser, setShowGoogleChooser] = useState(false);
-  const [customGoogleEmail, setCustomGoogleEmail] = useState('');
-  const [showCustomGoogleInput, setShowCustomGoogleInput] = useState(false);
 
   const isSignUp = authModalMode === 'signup';
 
@@ -35,9 +31,6 @@ export default function AuthModal() {
       setShowPassword(false);
       setShowConfirm(false);
       setError('');
-      setShowGoogleChooser(false);
-      setShowCustomGoogleInput(false);
-      setCustomGoogleEmail('');
     }
   }, [isAuthModalOpen, authModalMode]);
 
@@ -138,36 +131,6 @@ export default function AuthModal() {
     }
   };
 
-  const handleGoogleAccountSelect = async (account) => {
-    setError('');
-    setLoading(true);
-    try {
-      await googleLogin({
-        email: account.email,
-        name: account.name
-      });
-      closeAuthModal();
-    } catch (err) {
-      setError(err.message || 'Google sign-in failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleCustomGoogleSubmit = async (e) => {
-    e.preventDefault();
-    const clean = customGoogleEmail.trim().toLowerCase();
-    if (!clean || !clean.includes('@')) {
-      setError('Please enter a valid Google email address.');
-      return;
-    }
-    const namePart = clean
-      .split('@')[0]
-      .replace(/[._+-]/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase());
-    await handleGoogleAccountSelect({ email: clean, name: namePart });
-  };
-
   return (
     <div
       className="auth-modal-backdrop"
@@ -191,145 +154,7 @@ export default function AuthModal() {
           <X size={18} />
         </button>
 
-        {showGoogleChooser ? (
-          /* Google Account Chooser View */
-          <div className="google-chooser-container">
-            <div className="google-chooser-logo">
-              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#4285F4"
-                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.36 24 12 24z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.98 0 12s.45 3.84 1.25 5.42l4.03-3.15z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                />
-              </svg>
-            </div>
-            <h2 className="google-chooser-title">Choose an account</h2>
-            <p className="google-chooser-sub">to continue to NutriSense AI</p>
-
-            {error && (
-              <div role="alert" className="auth-modal-alert error">
-                <AlertCircle size={15} />
-                <span>{error}</span>
-              </div>
-            )}
-
-            {!showCustomGoogleInput ? (
-              <div className="google-accounts-list">
-                <button
-                  type="button"
-                  className="google-account-item"
-                  onClick={() =>
-                    handleGoogleAccountSelect({
-                      name: 'Anirudh',
-                      email: 'anirudh.researcher@gmail.com'
-                    })
-                  }
-                  disabled={loading}
-                >
-                  <div
-                    className="google-account-avatar"
-                    style={{ background: 'linear-gradient(135deg, #2563eb, #38bdf8)' }}
-                  >
-                    A
-                  </div>
-                  <div className="google-account-info">
-                    <span className="google-account-name">Anirudh</span>
-                    <span className="google-account-email">anirudh.researcher@gmail.com</span>
-                  </div>
-                  <ChevronRight size={16} className="google-chevron" />
-                </button>
-
-                <button
-                  type="button"
-                  className="google-account-item"
-                  onClick={() =>
-                    handleGoogleAccountSelect({
-                      name: 'Sunita Devi (ASHA)',
-                      email: 'asha.sunita@health.gov.in'
-                    })
-                  }
-                  disabled={loading}
-                >
-                  <div
-                    className="google-account-avatar"
-                    style={{ background: 'linear-gradient(135deg, #059669, #10b981)' }}
-                  >
-                    S
-                  </div>
-                  <div className="google-account-info">
-                    <span className="google-account-name">Sunita Devi (ASHA)</span>
-                    <span className="google-account-email">asha.sunita@health.gov.in</span>
-                  </div>
-                  <ChevronRight size={16} className="google-chevron" />
-                </button>
-
-                <button
-                  type="button"
-                  className="google-account-item"
-                  onClick={() => setShowCustomGoogleInput(true)}
-                  disabled={loading}
-                >
-                  <div className="google-account-avatar another">
-                    <User size={18} />
-                  </div>
-                  <div className="google-account-info">
-                    <span className="google-account-name">Use another account</span>
-                    <span className="google-account-email">Sign in with custom Google ID</span>
-                  </div>
-                  <ChevronRight size={16} className="google-chevron" />
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleCustomGoogleSubmit} className="google-custom-form">
-                <div className="auth-modal-field" style={{ marginBottom: '1rem' }}>
-                  <label htmlFor="custom-google-email">GOOGLE EMAIL ADDRESS</label>
-                  <input
-                    id="custom-google-email"
-                    type="email"
-                    placeholder="yourname@gmail.com"
-                    value={customGoogleEmail}
-                    onChange={(e) => setCustomGoogleEmail(e.target.value)}
-                    required
-                    autoFocus
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="auth-modal-submit-btn"
-                  disabled={loading}
-                >
-                  {loading ? 'Signing in…' : 'Continue with this account'}
-                </button>
-              </form>
-            )}
-
-            <button
-              type="button"
-              className="google-chooser-back"
-              onClick={() => {
-                setShowGoogleChooser(false);
-                setShowCustomGoogleInput(false);
-                setError('');
-              }}
-            >
-              <ArrowLeft size={14} />
-              <span>Back to standard login</span>
-            </button>
-          </div>
-        ) : (
-          /* Standard Auth Form (Sign In / Sign Up) */
-          <>
+        <>
             {/* Top Pill Switcher */}
             <div className="auth-pill-switcher" role="tablist">
               <button
@@ -549,42 +374,6 @@ export default function AuthModal() {
               </button>
             </form>
 
-            {/* Divider */}
-            <div className="auth-modal-divider">
-              <span>OR CONTINUE WITH</span>
-            </div>
-
-            {/* Google SSO Button */}
-            <button
-              type="button"
-              className="auth-modal-google-btn"
-              onClick={() => {
-                setError('');
-                setShowGoogleChooser(true);
-              }}
-              disabled={loading}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#4285F4"
-                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.36 24 12 24z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.98 0 12s.45 3.84 1.25 5.42l4.03-3.15z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                />
-              </svg>
-              <span>Continue with Google</span>
-            </button>
-
             {/* Terms and Privacy Policy (Footnote Removed!) */}
             <p className="auth-modal-legal">
               {isSignUp ? (
@@ -613,8 +402,7 @@ export default function AuthModal() {
                 </>
               )}
             </p>
-          </>
-        )}
+        </>
       </section>
     </div>
   );

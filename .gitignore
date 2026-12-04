@@ -18,6 +18,10 @@ data/processed/*
 !data/processed/.gitkeep
 backend/data/processed/*
 !backend/data/processed/.gitkeep
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/processed/*
+!dataset/processed/.gitkeep
 *.dta
 *.DTA
 *.sav

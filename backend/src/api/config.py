@@ -22,6 +22,10 @@ else:
 
 # Environment: 'development' or 'production'
 NUTRISENSE_ENV: str = os.getenv("NUTRISENSE_ENV", "development").lower()
+ALLOW_LOCAL_MONGODB_FALLBACK: bool = (
+    NUTRISENSE_ENV == "development"
+    and os.getenv("ALLOW_LOCAL_MONGODB_FALLBACK", "false").lower() in ("true", "1", "yes")
+)
 
 # Default development origins
 DEFAULT_DEV_ORIGINS = [
@@ -52,7 +56,9 @@ MONGODB_ENABLED: bool = os.getenv("MONGODB_ENABLED", "true").lower() in ("true",
 MONGODB_SERVER_SELECTION_TIMEOUT_MS: int = int(os.getenv("MONGODB_TIMEOUT_MS", "2000"))
 
 # Authentication & Security Configuration (JWT & Password Hashing)
-JWT_SECRET: str = os.getenv("JWT_SECRET", "dev_nutrisense_jwt_insecure_secret_key_change_in_production_32chars")
+JWT_SECRET: str = os.getenv("JWT_SECRET", "").strip()
+if not JWT_SECRET or JWT_SECRET == "replace_with_a_secure_random_secret_at_least_32_characters_long":
+    raise RuntimeError("JWT_SECRET must be configured with a secure random value before starting the application.")
 JWT_ALGORITHM: str = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 BCRYPT_ROUNDS: int = int(os.getenv("BCRYPT_ROUNDS", "12"))
@@ -63,6 +69,6 @@ API_TITLE: str = "NutriSense AI: Childhood Malnutrition Risk Intelligence API"
 API_VERSION: str = "1.0.0"
 API_DESCRIPTION: str = (
     "Community pre-screening risk intelligence API for early childhood undernutrition "
-    "(Stunting, Underweight, Wasting) under Scenario A (non-invasive, scale-free community triage). "
+    "(Stunting, Underweight, Wasting) under Scenario A (non-invasive community pre-screening support). "
     "All outputs are statistical screening predictions and do not represent clinical diagnoses."
 )

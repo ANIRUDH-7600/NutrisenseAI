@@ -173,7 +173,7 @@ export default function Navbar() {
                     <span>Screen Child</span>
                   </Link>
                   <Link
-                    to="/results"
+                    to="/records"
                     className="dropdown-menu-item"
                     role="menuitem"
                     onClick={() => setShowUserDropdown(false)}

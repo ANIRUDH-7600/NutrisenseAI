@@ -19,6 +19,7 @@ LOCKED ARCHITECTURAL PRINCIPLES:
 """
 
 import os
+import re
 import joblib
 import numpy as np
 import pandas as pd
@@ -296,7 +297,7 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
         constructed["birth_size_ordinal"] = np.nan
 
     bw = data.get("birth_weight_kg")
-    if bw is not None and not (isinstance(bw, float) and np.isnan(bw)):
+    if bw is not None and bw != "" and not (isinstance(bw, float) and np.isnan(bw)):
         try:
             bw_val = float(bw)
             if not (0.5 <= bw_val <= 7.0):
@@ -308,12 +309,6 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
     else:
         constructed["birth_weight_kg"] = np.nan
         constructed["birth_weight_missing"] = 1
-
-    if "birth_weight_missing" in data and data["birth_weight_missing"] is not None:
-        try:
-            constructed["birth_weight_missing"] = int(data["birth_weight_missing"])
-        except (ValueError, TypeError):
-            pass
 
     # Delivery place
     dp = data.get("delivery_place_type", "Other")
@@ -384,7 +379,7 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
 
     # Maternal BMI
     mbmi = data.get("mother_bmi")
-    if mbmi is not None and not (isinstance(mbmi, float) and np.isnan(mbmi)):
+    if mbmi is not None and mbmi != "" and not (isinstance(mbmi, float) and np.isnan(mbmi)):
         try:
             mbmi_val = float(mbmi)
             if not (10.0 <= mbmi_val <= 60.0):
@@ -396,12 +391,6 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
     else:
         constructed["mother_bmi"] = np.nan
         constructed["mother_bmi_missing"] = 1
-
-    if "mother_bmi_missing" in data and data["mother_bmi_missing"] is not None:
-        try:
-            constructed["mother_bmi_missing"] = int(data["mother_bmi_missing"])
-        except (ValueError, TypeError):
-            pass
 
     # Total children born
     if "total_children_born" not in data or data["total_children_born"] is None:
@@ -426,7 +415,7 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
 
     # ANC visits
     anc = data.get("anc_visits_count")
-    if anc is not None and not (isinstance(anc, float) and np.isnan(anc)):
+    if anc is not None and anc != "" and not (isinstance(anc, float) and np.isnan(anc)):
         try:
             anc_val = float(anc)
             if anc_val < 0:
@@ -438,12 +427,6 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
     else:
         constructed["anc_visits_count"] = np.nan
         constructed["anc_visits_missing"] = 1
-
-    if "anc_visits_missing" in data and data["anc_visits_missing"] is not None:
-        try:
-            constructed["anc_visits_missing"] = int(data["anc_visits_missing"])
-        except (ValueError, TypeError):
-            pass
 
     # 6. Household Socioeconomics
     if "wealth_quintile" not in data or data["wealth_quintile"] is None:
@@ -471,6 +454,7 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
     # 7. Household Environment & Energy
     water = data.get("drinking_water_type", "Improved_Piped")
     water_str = str(water).strip()
+    water_key = re.sub(r"[\s\-]+", "_", water_str.lower())
     water_map = {
         "piped": "Improved_Piped",
         "improved_piped": "Improved_Piped",
@@ -480,13 +464,14 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
         "unimproved_surface": "Unimproved_Surface",
         "unimproved_surface_other": "Unimproved_Surface_Other"
     }
-    water_norm = water_map.get(water_str.lower(), water_str)
+    water_norm = water_map.get(water_key, water_str)
     if water_norm not in ALLOWED_WATER_TYPES:
         errors.append(f"drinking_water_type '{water}' is invalid. Allowed: {sorted(list(ALLOWED_WATER_TYPES))}.")
     constructed["drinking_water_type"] = water_norm
 
     toilet = data.get("sanitation_facility_type", "Flush_Toilet")
     toilet_str = str(toilet).strip()
+    toilet_key = re.sub(r"[\s\-]+", "_", toilet_str.lower())
     toilet_map = {
         "flush": "Flush_Toilet",
         "flush_toilet": "Flush_Toilet",
@@ -498,7 +483,7 @@ def validate_single_record(data: Dict[str, Any]) -> Tuple[bool, List[str], Dict[
         "other": "Other_Facility",
         "other_facility": "Other_Facility"
     }
-    toilet_norm = toilet_map.get(toilet_str.lower(), toilet_str)
+    toilet_norm = toilet_map.get(toilet_key, toilet_str)
     if toilet_norm not in ALLOWED_TOILET_TYPES:
         errors.append(f"sanitation_facility_type '{toilet}' is invalid. Allowed: {sorted(list(ALLOWED_TOILET_TYPES))}.")
     constructed["sanitation_facility_type"] = toilet_norm

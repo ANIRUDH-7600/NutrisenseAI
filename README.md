@@ -36,12 +36,14 @@ To investigate whether machine learning models trained on routine, non-anthropom
 ## Key Features
 
 - **Zero-Hardware Community Pre-Screening:** Operates exclusively on 30 non-invasive predictors gathered via standard caregiver interviews.
+- **Explainable AI Dashboard (TreeSHAP):** Real-time observation-level feature attribution explaining *why* the AI estimated high or low risk, separating risk-increasing vs protective factors with actionable improvement guidance.
+- **Personalized Nutrition Recommendations Engine:** Pediatric feeding guidance and daily targets (calories, protein, zinc, iron, calcium, vitamin A, hydration) calibrated to ICMR-NIN (2020) and WHO IYCF standards based on child age, illness history, and predicted risks.
+- **What-If / Scenario Simulator:** Counterfactual simulation engine allowing health workers to test lifestyle and care adjustments (e.g., maternal BMI, breastfeeding, illness resolution, sanitation) on identical trained LightGBM models without overwriting the child's record.
 - **Leakage-Resistant Household-Grouped Evaluation:** 70% train / 15% validation / 15% test partitioning grouped by domestic household clusters (random seed 42) across 164,339 unique households, guaranteeing zero intra-household data contamination.
 - **Multi-Target Nutritional Intelligence:** Tri-target architecture assessing chronic stunting, composite underweight, and acute wasting simultaneously.
 - **Sensitivity-Constrained Operating Points:** Validation-derived decision thresholds optimized to achieve $\ge 60\%$ sensitivity on imbalanced outcomes.
-- **Explainable AI with TreeSHAP:** Transparent local and global feature attribution quantifying model predictors across targets.
 - **Security-Hardened Architecture:** Asynchronous FastAPI backend with stateless JWT token revocation, user-level screening isolation (IDOR/BOLA defense), bcrypt password hashing, Pydantic v2 input sanitization, and SHA-256 cryptographic model verification.
-- **100% Automated Test Coverage:** Validated across 180 core test suites (171 backend tests + 9 frontend tests).
+- **100% Automated Test Coverage:** Validated across comprehensive test suites (43 core inference & API tests, 125 security/auth tests, and 12 frontend tests).
 
 ---
 
@@ -77,7 +79,7 @@ To investigate whether machine learning models trained on routine, non-anthropom
   └─ Constrained F1 Optimization (Sensitivity >= 60%)
                  │
                  ▼
-  [Locked Out-of-Sample Test Evaluation & TreeSHAP Attribution]
+  [Locked Out-of-Sample Test Evaluation & Offline TreeSHAP Analysis]
 ```
 
 ---
@@ -301,6 +303,10 @@ uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 - **Interactive OpenAPI Docs:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Service Liveness:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 - **Model Integrity Probe:** [http://127.0.0.1:8000/api/v1/health/model](http://127.0.0.1:8000/api/v1/health/model)
+- **Community Screening:** `POST /api/v1/screen`
+- **Explainable AI (TreeSHAP):** `POST /api/v1/explain`
+- **Nutrition Recommendations:** `POST /api/v1/recommendations`
+- **What-If Scenario Simulator:** `POST /api/v1/what-if`
 
 ---
 
@@ -319,13 +325,13 @@ npm run dev
 
 NutriSense AI includes comprehensive automated regression suites:
 
-### Backend Tests (171 Core Tests / 414 Full Pipeline Tests)
+### Backend Tests (168 Core Tests / 420 Full Pipeline Tests)
 ```bash
 cd backend
-python -m pytest tests/test_security_phase1.py tests/test_register_phase2.py tests/test_login_phase3.py tests/test_logout_phase4.py tests/test_route_protection_phase5.py tests/test_ownership_phase6.py tests/test_security_hardening_phase7.py tests/test_api.py tests/test_database.py tests/test_inference_pipeline.py
+python -m pytest tests/test_security_phase1.py tests/test_register_phase2.py tests/test_login_phase3.py tests/test_logout_phase4.py tests/test_route_protection_phase5.py tests/test_ownership_phase6.py tests/test_security_hardening_phase7.py tests/test_api.py tests/test_inference_pipeline.py tests/test_features_8.py
 ```
 
-### Frontend Tests (9 Unit Tests)
+### Frontend Tests (12 Unit Tests)
 ```bash
 cd frontend
 npm test
@@ -361,7 +367,7 @@ To access the microdata:
 This repository contains the software and experimental implementation for the final-year B.Tech computer science research paper:
 *“NutriSense AI: Childhood Malnutrition Risk Intelligence and Early Intervention Support System”*.
 
-Detailed documentation, step-by-step experiment logs, and research reports are available in the [`docs/`](docs/) directory.
+Detailed documentation, step-by-step experiment logs, and research reports are available in the [`backend/docs/`](backend/docs/) directory.
 
 ---
 

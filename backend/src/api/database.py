@@ -21,6 +21,8 @@ from src.api.config import (
     MONGODB_DB_NAME,
     MONGODB_ENABLED,
     MONGODB_SERVER_SELECTION_TIMEOUT_MS,
+    NUTRISENSE_ENV,
+    ALLOW_LOCAL_MONGODB_FALLBACK,
 )
 
 logger = logging.getLogger("nutrisense.database")
@@ -32,7 +34,7 @@ _is_connected: bool = False
 
 
 async def init_db() -> None:
-    """Initializes the MongoDB client and verifies connectivity with automatic local fallback."""
+    """Initializes MongoDB; local fallback requires explicit development opt-in."""
     global _client, _db, _is_connected
 
     if not MONGODB_ENABLED:
@@ -40,14 +42,18 @@ async def init_db() -> None:
         return
 
     uris_to_try = [MONGODB_URI]
-    if MONGODB_URI not in ("mongodb://127.0.0.1:27017", "mongodb://localhost:27017"):
+    if (
+        ALLOW_LOCAL_MONGODB_FALLBACK
+        and NUTRISENSE_ENV == "development"
+        and MONGODB_URI not in ("mongodb://127.0.0.1:27017", "mongodb://localhost:27017")
+    ):
         uris_to_try.append("mongodb://127.0.0.1:27017")
 
     last_error: Optional[Exception] = None
 
     for target_uri in uris_to_try:
         try:
-            logger.info(f"[DATABASE] Connecting to MongoDB at {target_uri}...")
+            logger.info(f"[DATABASE] Connecting to configured MongoDB database '{MONGODB_DB_NAME}'...")
             client = AsyncIOMotorClient(
                 target_uri,
                 serverSelectionTimeoutMS=MONGODB_SERVER_SELECTION_TIMEOUT_MS,
@@ -75,34 +81,17 @@ async def init_db() -> None:
             await _db.revoked_tokens.create_index("expires_at", expireAfterSeconds=0)
             logger.info("[DATABASE] Database indexes verified on 'revoked_tokens' collection.")
 
-            # Seed demo user if not present
-            existing_demo = await _db.users.find_one({"email": "asha.worker@health.gov.in"})
-            if not existing_demo:
-                from src.api.security import hash_password
-                await _db.users.insert_one({
-                    "user_id": "usr_demo_asha_001",
-                    "name": "Sunita Devi (ASHA)",
-                    "email": "asha.worker@health.gov.in",
-                    "password_hash": hash_password("HealthWorker#2026"),
-                    "role": "health_worker",
-                    "is_active": True,
-                    "created_at": datetime.now(timezone.utc).isoformat()
-                })
-                logger.info("[DATABASE] Seeded default health worker demo account.")
-
             return
 
         except Exception as e:
             last_error = e
-            logger.warning(
-                f"[DATABASE] MongoDB connection attempt failed for {target_uri}: {e}."
-            )
+            logger.warning(f"[DATABASE] MongoDB connection attempt failed ({type(e).__name__}).")
 
     _is_connected = False
-    logger.warning(
-        f"[DATABASE] All MongoDB connection attempts failed. Last error: {last_error}. "
-        f"Screening will run in memory-only mode."
-    )
+    message = "MongoDB initialization failed for the configured URI. Check MONGODB_URI and database availability."
+    logger.warning("[DATABASE] %s Error type: %s", message, type(last_error).__name__ if last_error else "unknown")
+    if NUTRISENSE_ENV != "development":
+        raise RuntimeError(message) from last_error
 
 
 async def close_db() -> None:
@@ -284,15 +273,25 @@ async def delete_screening_record(
 # User Account Operations (Phase 2)
 # ==============================================================================
 
-async def create_user(user_data: Dict[str, Any]) -> Dict[str, Any]:
+async def create_user(
+    user_data: Dict[str, Any],
+    allow_privileged_role: bool = False,
+) -> Dict[str, Any]:
     """
     Creates a new user record in the 'users' collection.
     Enforces unique email, generates user_id and timestamps.
+    Defaults to 'health_worker' and blocks elevated roles unless allow_privileged_role=True
+    (for authorized administrative provisioning only).
     Raises DuplicateKeyError if an account with the normalized email already exists.
     Raises RuntimeError if database is offline or disconnected.
     """
     if _db is None or not _is_connected:
         raise RuntimeError("Database is currently disconnected or unavailable.")
+
+    requested_role = str(user_data.get("role") or "health_worker").strip().lower()
+    if not allow_privileged_role and requested_role != "health_worker":
+        raise ValueError("Elevated roles can only be granted through an authorized administrative flow.")
+    assigned_role = requested_role if allow_privileged_role else "health_worker"
 
     now_iso = datetime.now(timezone.utc).isoformat()
     user_id = user_data.get("user_id") or f"usr_{uuid.uuid4().hex[:12]}"
@@ -303,7 +302,7 @@ async def create_user(user_data: Dict[str, Any]) -> Dict[str, Any]:
         "name": user_data["name"].strip(),
         "email": normalized_email,
         "password_hash": user_data["password_hash"],
-        "role": user_data.get("role", "health_worker"),
+        "role": assigned_role,
         "is_active": user_data.get("is_active", True),
         "created_at": user_data.get("created_at") or now_iso,
         "updated_at": user_data.get("updated_at") or now_iso,
@@ -439,5 +438,4 @@ async def clean_expired_revocations() -> int:
     except Exception as e:
         logger.warning(f"[DATABASE] Error cleaning expired revocations: {e}")
         return 0
-
 

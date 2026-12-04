@@ -81,13 +81,13 @@ export default function AboutPage() {
       <div className="card" style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
           <Layers size={22} color="var(--color-primary)" />
-          <h2 style={{ fontSize: '1.35rem' }}>Scenario A: Non-Invasive Community Triage</h2>
+          <h2 style={{ fontSize: '1.35rem' }}>Scenario A: Community Pre-Screening Support</h2>
         </div>
         <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '1.25rem' }}>
           In many rural and tribal Anganwadi centers across India, calibrated digital hanging scales and infantometers
           suffer from frequent calibration drift, unmeasured children due to equipment shortage, or transport barriers.
           <strong>Scenario A</strong> evaluates whether 30 non-invasive features—solicited via standard maternal interview—can
-          serve as a high-sensitivity triage filter to detect children requiring formal measurement.
+          provide a screening signal for risk-based prioritization for formal measurement.
         </p>
 
         <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Strict Feature Isolation Policy</h3>
@@ -120,15 +120,14 @@ export default function AboutPage() {
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
               <strong>LightGBM (Light Gradient Boosting Machine)</strong> was selected through multi-algorithm
               benchmarking (evaluating Logistic Regression, Random Forest, XGBoost, CatBoost, and LightGBM)
-              due to superior calibration, fast inference, and robust handling of mixed numerical/categorical data.
+              due to its documented predictive performance, fast inference, and robust handling of mixed numerical/categorical data.
             </p>
           </div>
           <div>
-            <h3 style={{ fontSize: '1rem', marginBottom: '0.35rem' }}>SHAP Explainability</h3>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.35rem' }}>Offline Model Interpretability</h3>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-              Model decisions are governed by cooperative game theory through <strong>TreeSHAP</strong>. Feature importance audits
-              confirm that child age, maternal BMI, wealth index, and birth interval contribute top predictive power,
-              mirroring established public health literature.
+              <strong>TreeSHAP-based feature contribution analysis</strong> was performed offline on validation observations.
+              These aggregate research results describe model behavior; the application does not return per-screening explanations.
             </p>
           </div>
         </div>
@@ -139,9 +138,9 @@ export default function AboutPage() {
           backgroundColor: 'var(--bg-subtle)',
           border: '1px solid var(--border-color)'
         }}>
-          <h4 style={{ fontSize: '0.9rem', marginBottom: '0.35rem' }}>Locked Operating Decision Thresholds</h4>
+          <h4 style={{ fontSize: '0.9rem', marginBottom: '0.35rem' }}>Validation-Derived Operational Decision Thresholds</h4>
           <p style={{ fontSize: '0.825rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-            Operating thresholds are calibrated from the research validation split to optimize community screening sensitivity:
+            These operational decision thresholds were selected using the research validation split to support community screening sensitivity; they are not clinical thresholds or probability calibration:
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.5rem', flexWrap: 'wrap', fontWeight: 600, fontSize: '0.85rem' }}>
             <span>Stunting: &tau; = 0.36</span>

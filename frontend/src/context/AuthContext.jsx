@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { apiService } from '../services/api';
+import { clearActiveScreening } from '../utils/screeningSession';
 
 const AuthContext = createContext(null);
 
@@ -101,19 +102,8 @@ export function AuthProvider({ children }) {
       setUser(null);
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
+      clearActiveScreening();
     }
-  };
-
-  const googleLogin = async (payload = {}) => {
-    const res = await apiService.googleLogin(payload);
-    if (res && res.access_token) {
-      setToken(res.access_token);
-      setUser(res.user);
-      localStorage.setItem(TOKEN_KEY, res.access_token);
-      localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-      return res.user;
-    }
-    throw new Error('Google sign-in failed: Invalid server response.');
   };
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -134,7 +124,6 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(token && user),
     isLoading,
     login,
-    googleLogin,
     register,
     logout,
     isAuthModalOpen,

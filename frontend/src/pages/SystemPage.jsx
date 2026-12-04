@@ -9,6 +9,7 @@ import {
   Clock
 } from 'lucide-react';
 import { apiService } from '../services/api';
+import ModelPerformanceView from '../components/ModelPerformanceView';
 
 export default function SystemPage() {
   const [modelHealth, setModelHealth] = useState(null);
@@ -197,7 +198,7 @@ export default function SystemPage() {
             <div>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Screening Scenario</span>
               <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-main)', marginTop: '0.15rem' }}>
-                Scenario {metadata.scenario} (Scale-Free Community Triage)
+                Scenario {metadata.scenario} (Scale-Free Community Pre-Screening)
               </div>
             </div>
           </div>
@@ -223,6 +224,11 @@ export default function SystemPage() {
           </div>
         </div>
       )}
+
+      {/* Comprehensive Research Benchmark & Evidence Section */}
+      <div style={{ marginBottom: '2rem' }}>
+        <ModelPerformanceView />
+      </div>
 
       {/* Security & Isolation Summary Card */}
       <div className="card">

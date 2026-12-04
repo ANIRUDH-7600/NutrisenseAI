@@ -117,6 +117,6 @@ class ScreeningService:
                 "NutriSense AI is an epidemiological and community pre-screening risk intelligence tool. "
                 "Predictions indicate statistical probability of exceeding validation-derived operating thresholds. "
                 "All outputs are non-invasive screening predictions and do NOT constitute clinical diagnoses. "
-                "Any child flagged as screen_positive requires secondary triage and direct anthropometric evaluation."
+                "A screen_positive result is a risk-based screening signal and does not replace professional assessment or local public-health procedures."
             )
         }

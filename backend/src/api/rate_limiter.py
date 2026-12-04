@@ -6,8 +6,9 @@ Protects against brute-force password guessing, credential stuffing, and registr
 import os
 import time
 import logging
+from ipaddress import ip_address, ip_network
 from collections import defaultdict
-from typing import Dict, List
+from typing import Dict, List, Tuple
 from fastapi import Request, HTTPException, status
 
 logger = logging.getLogger("nutrisense.rate_limiter")
@@ -17,6 +18,18 @@ RATE_LIMIT_ENABLED: bool = os.getenv("RATE_LIMIT_ENABLED", "true").lower() in ("
 LOGIN_RATE_LIMIT: int = int(os.getenv("LOGIN_RATE_LIMIT", "60"))  # Max 60 attempts per minute
 REGISTER_RATE_LIMIT: int = int(os.getenv("REGISTER_RATE_LIMIT", "60"))  # Max 60 attempts per minute
 WINDOW_SECONDS: int = 60
+
+
+def _load_trusted_proxy_networks() -> Tuple:
+    """Reads explicitly trusted proxy IPs/CIDRs; an empty setting trusts none."""
+    entries = [value.strip() for value in os.getenv("TRUSTED_PROXY_IPS", "").split(",") if value.strip()]
+    try:
+        return tuple(ip_network(value, strict=False) for value in entries)
+    except ValueError as exc:
+        raise ValueError("TRUSTED_PROXY_IPS must contain valid IP addresses or CIDR ranges.") from exc
+
+
+TRUSTED_PROXY_NETWORKS = _load_trusted_proxy_networks()
 
 # In-memory storage: action:ip -> list of timestamps
 _request_history: Dict[str, List[float]] = defaultdict(list)
@@ -35,14 +48,34 @@ def set_rate_limit_enabled(enabled: bool) -> None:
 
 
 def get_client_ip(request: Request) -> str:
-    """Extracts client IP address safely, checking X-Forwarded-For first if behind a proxy."""
+    """Uses forwarded addresses only when the directly connected peer is trusted."""
+    peer = request.client.host if request.client and request.client.host else "127.0.0.1"
+    try:
+        peer_address = ip_address(peer)
+    except ValueError:
+        return peer
+
+    def is_trusted(address) -> bool:
+        return any(address.version == network.version and address in network for network in TRUSTED_PROXY_NETWORKS)
+
+    if not is_trusted(peer_address):
+        return str(peer_address)
+
     forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        # Take the leftmost untrusted client IP
-        return forwarded.split(",")[0].strip()
-    if request.client and request.client.host:
-        return request.client.host
-    return "127.0.0.1"
+    if not forwarded:
+        return str(peer_address)
+
+    try:
+        forwarded_chain = [ip_address(value.strip()) for value in forwarded.split(",")]
+    except ValueError:
+        return str(peer_address)
+
+    # A trusted proxy appends the prior hop. Walk from the nearest hop outward,
+    # skipping trusted proxies, to find the original untrusted client address.
+    for address in reversed(forwarded_chain):
+        if not is_trusted(address):
+            return str(address)
+    return str(peer_address)
 
 
 def check_rate_limit(

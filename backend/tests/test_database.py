@@ -193,3 +193,78 @@ def test_user_database_disconnected_fail_safety():
 
     asyncio.run(run())
 
+
+def test_database_startup_does_not_seed_demo_account():
+    """Normal MongoDB initialization creates indexes but no built-in account."""
+    async def run():
+        mock_db = MagicMock()
+        for collection_name in ("screenings", "users", "revoked_tokens"):
+            getattr(mock_db, collection_name).create_index = AsyncMock()
+        mock_db.users.find_one = AsyncMock(return_value=None)
+        mock_db.users.insert_one = AsyncMock()
+
+        mock_client = MagicMock()
+        mock_client.admin.command = AsyncMock(return_value={"ok": 1})
+        mock_client.__getitem__.return_value = mock_db
+
+        with patch("src.api.database.AsyncIOMotorClient", return_value=mock_client), \
+             patch("src.api.database.MONGODB_ENABLED", True), \
+             patch("src.api.database.MONGODB_URI", "mongodb://configured.example:27017"), \
+             patch("src.api.database.NUTRISENSE_ENV", "development"), \
+             patch("src.api.database.ALLOW_LOCAL_MONGODB_FALLBACK", False):
+            await init_db()
+
+        mock_db.users.find_one.assert_not_called()
+        mock_db.users.insert_one.assert_not_called()
+
+    asyncio.run(run())
+
+
+def test_production_database_failure_does_not_fallback_to_local():
+    """Production startup fails clearly rather than connecting to an unintended local DB."""
+    async def run():
+        mock_client = MagicMock()
+        mock_client.admin.command = AsyncMock(side_effect=RuntimeError("connection failed"))
+
+        with patch("src.api.database.AsyncIOMotorClient", return_value=mock_client) as client_factory, \
+             patch("src.api.database.MONGODB_ENABLED", True), \
+             patch("src.api.database.MONGODB_URI", "mongodb://configured.example:27017"), \
+             patch("src.api.database.NUTRISENSE_ENV", "production"), \
+             patch("src.api.database.ALLOW_LOCAL_MONGODB_FALLBACK", True):
+            with pytest.raises(RuntimeError, match="MongoDB initialization failed for the configured URI"):
+                await init_db()
+
+        assert client_factory.call_count == 1
+
+    asyncio.run(run())
+
+
+def test_local_database_fallback_requires_development_opt_in():
+    """An explicit development setting permits trying local MongoDB after the configured URI."""
+    async def run():
+        failed_client = MagicMock()
+        failed_client.admin.command = AsyncMock(side_effect=RuntimeError("connection failed"))
+
+        mock_db = MagicMock()
+        for collection_name in ("screenings", "users", "revoked_tokens"):
+            getattr(mock_db, collection_name).create_index = AsyncMock()
+        mock_db.users.find_one = AsyncMock()
+        mock_db.users.insert_one = AsyncMock()
+
+        local_client = MagicMock()
+        local_client.admin.command = AsyncMock(return_value={"ok": 1})
+        local_client.__getitem__.return_value = mock_db
+
+        with patch("src.api.database.AsyncIOMotorClient", side_effect=[failed_client, local_client]) as client_factory, \
+             patch("src.api.database.MONGODB_ENABLED", True), \
+             patch("src.api.database.MONGODB_URI", "mongodb://configured.example:27017"), \
+             patch("src.api.database.NUTRISENSE_ENV", "development"), \
+             patch("src.api.database.ALLOW_LOCAL_MONGODB_FALLBACK", True):
+            await init_db()
+
+        attempted_uris = [call.args[0] for call in client_factory.call_args_list]
+        assert attempted_uris == ["mongodb://configured.example:27017", "mongodb://127.0.0.1:27017"]
+        mock_db.users.find_one.assert_not_called()
+        mock_db.users.insert_one.assert_not_called()
+
+    asyncio.run(run())
