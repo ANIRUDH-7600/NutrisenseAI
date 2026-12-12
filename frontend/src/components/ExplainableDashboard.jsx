@@ -172,7 +172,7 @@ export default function ExplainableDashboard({ inputPayload, screeningResult }) 
           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Risk Level Assessment
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.35rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.35rem' }}>
             <span style={{
               fontSize: '1.35rem',
               fontWeight: 700,

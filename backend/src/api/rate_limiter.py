@@ -1,6 +1,13 @@
 """
 In-memory sliding-window rate limiter for sensitive authentication endpoints.
 Protects against brute-force password guessing, credential stuffing, and registration spam.
+
+Deployment Limitation:
+- Rate-limit counters are stored in-memory per Python process (`_request_history`).
+- In multi-worker production deployments (e.g., multiple Uvicorn/Gunicorn workers or
+  horizontally scaled containers), each worker maintains independent counters. Use a
+  shared backing store (such as Redis) or an upstream reverse-proxy rate limiter when
+  scaling beyond a single worker.
 """
 
 import os

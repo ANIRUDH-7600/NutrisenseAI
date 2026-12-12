@@ -64,7 +64,7 @@ async def init_db() -> None:
             _client = client
             _db = _client[MONGODB_DB_NAME]
             _is_connected = True
-            logger.info(f"[DATABASE] Connected successfully to MongoDB database: '{MONGODB_DB_NAME}' via {target_uri}.")
+            logger.info(f"[DATABASE] Connected successfully to MongoDB database: '{MONGODB_DB_NAME}'.")
 
             # Create indexes asynchronously
             await _db.screenings.create_index("screening_id", unique=True)
@@ -127,7 +127,6 @@ async def check_db_health() -> Dict[str, Any]:
             "connected": False,
             "message": "MongoDB client is not connected. Screening operates in stateless mode.",
             "database": MONGODB_DB_NAME,
-            "uri": MONGODB_URI.split("@")[-1] if "@" in MONGODB_URI else MONGODB_URI,
         }
 
     try:
@@ -139,13 +138,13 @@ async def check_db_health() -> Dict[str, Any]:
             "connected": True,
             "latency_ms": round(latency_ms, 2),
             "database": MONGODB_DB_NAME,
-            "uri": MONGODB_URI.split("@")[-1] if "@" in MONGODB_URI else MONGODB_URI,
         }
     except Exception as e:
+        logger.warning(f"[DATABASE] Health ping failed ({type(e).__name__}).")
         return {
             "status": "unhealthy",
             "connected": False,
-            "error": str(e),
+            "message": "Database health check failed.",
             "database": MONGODB_DB_NAME,
         }
 

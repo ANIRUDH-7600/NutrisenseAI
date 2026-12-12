@@ -203,30 +203,41 @@ class ModelEvaluationService:
                 "stunting": {
                     "definition": "Height-for-age Z-score (HAZ) < -2.0 SD",
                     "type": "Chronic Undernutrition",
-                    "prevalence_pct": 35.6,
+                    "eligible_cohort_size": 221263,
+                    "valid_sample_size": 206025,
+                    "prevalence_pct": 35.47,
+                    "prevalence_scope": "target_specific_valid_cohort",
                     "locked_threshold": 0.36
                 },
                 "underweight": {
                     "definition": "Weight-for-age Z-score (WAZ) < -2.0 SD",
                     "type": "Composite Growth Deficit",
-                    "prevalence_pct": 30.9,
+                    "eligible_cohort_size": 221263,
+                    "valid_sample_size": 210524,
+                    "prevalence_pct": 30.90,
+                    "prevalence_scope": "target_specific_valid_cohort",
                     "locked_threshold": 0.30
                 },
                 "wasting": {
                     "definition": "Weight-for-height Z-score (WHZ) < -2.0 SD",
                     "type": "Acute Malnutrition",
-                    "prevalence_pct": 18.7,
+                    "eligible_cohort_size": 221263,
+                    "valid_sample_size": 201687,
+                    "prevalence_pct": 18.62,
+                    "prevalence_scope": "target_specific_valid_cohort",
                     "locked_threshold": 0.17
                 }
             },
             "feature_engineering": {
                 "scenario": "Scenario A: Community Pre-Screening",
                 "raw_features_count": 30,
+                "derived_features_count": 0,
+                "transformed_matrix_features_count": 77,
                 "engineered_features_count": 0,
-                "hardware_required": "Zero (No scales or stadiometers)",
+                "hardware_required": "Zero child anthropometry hardware (no child scales or length boards)",
                 "prohibited_variables": [
-                    "Direct anthropometrics (hw2, hw3, hw70-hw73)",
-                    "Sensitive social variables (caste, religion, household head sex)"
+                    "Current child anthropometrics (hw2, hw3, hw70-hw73, hw4-hw12)",
+                    "Sensitive social variables (caste_category, religion_category, household_head_female, mother_education_level)"
                 ]
             }
         }
@@ -267,6 +278,7 @@ class ModelEvaluationService:
             "features_schema": EXPECTED_FEATURE_SCHEMA_VERSION,
             "raw_features_count": 30,
             "derived_features_count": 0,
+            "transformed_matrix_features_count": 77,
             "training_split": "train (N = 155,041)",
             "validation_split": "val (N = 33,153)",
             "locked_test_split": "test (N = 33,069)"

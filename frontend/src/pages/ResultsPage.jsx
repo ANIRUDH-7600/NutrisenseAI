@@ -97,11 +97,12 @@ export default function ResultsPage({ screeningSession, screeningResult }) {
       <div key={targetKey} className={`result-card ${isPositive ? 'positive' : 'negative'}`}>
         <div>
           {/* Card Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: '1 1 140px' }}>
               <div style={{
                 width: '2.5rem',
                 height: '2.5rem',
+                flexShrink: 0,
                 borderRadius: 'var(--radius-md)',
                 backgroundColor: isPositive ? 'var(--color-danger-light)' : 'var(--color-success-light)',
                 color: isPositive ? 'var(--color-danger)' : 'var(--color-success)',
@@ -233,13 +234,13 @@ export default function ResultsPage({ screeningSession, screeningResult }) {
       {/* Navigation Tabs Pill Bar */}
       <div style={{
         display: 'flex',
-        gap: '0.5rem',
+        flexWrap: 'wrap',
+        gap: '0.4rem',
         padding: '0.4rem',
         backgroundColor: 'var(--bg-card)',
         borderRadius: 'var(--radius-md)',
         border: '1px solid var(--border-color)',
-        marginBottom: '2rem',
-        overflowX: 'auto'
+        marginBottom: '2rem'
       }}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -251,17 +252,18 @@ export default function ResultsPage({ screeningSession, screeningResult }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.65rem 1.15rem',
+                gap: '0.45rem',
+                padding: '0.55rem 0.9rem',
                 borderRadius: 'var(--radius-sm)',
-                fontSize: '0.9rem',
+                fontSize: '0.85rem',
                 fontWeight: 600,
                 border: 'none',
                 cursor: 'pointer',
                 backgroundColor: isActive ? 'var(--color-primary)' : 'transparent',
                 color: isActive ? 'var(--text-inverse)' : 'var(--text-main)',
                 transition: 'all var(--transition-fast)',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                flexShrink: 0
               }}
             >
               {tab.icon}

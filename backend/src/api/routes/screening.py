@@ -364,13 +364,13 @@ def get_model_performance_endpoint() -> ModelPerformanceResponse:
         report = service.get_full_performance_report()
         return ModelPerformanceResponse(**report)
     except Exception as e:
-        logger.error("Error in get_model_performance_endpoint: %s", e)
+        logger.error("Error in get_model_performance_endpoint: %s", type(e).__name__)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail={
                 "code": "PERFORMANCE_DATA_ERROR",
                 "message": "Failed to retrieve research model performance metrics.",
-                "details": [str(e)]
+                "details": []
             }
         )
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -8,19 +8,20 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+import { apiService } from '../services/api';
 
 const FLASHCARDS = [
   {
     id: 'case_01',
     caseTag: 'CASE 01 // STUNTING_DEFICIT.MED',
     tabLabel: '01 STUNTING',
-    question: 'What is non-invasive stunting risk?',
+    question: 'What is pre-screening stunting risk?',
     answer: (
       <>
-        Stunting is the process by which chronic recurrent illness and adverse household environment restrict <mark className="paper-highlight">linear growth</mark> (HAZ &lt; -2 SD). Non-invasive ML markers detect early biological faltering before physical stadiometers or calibrated scales are accessible.
+        Stunting reflects chronic <mark className="paper-highlight">linear growth restriction</mark> (HAZ &lt; -2 SD). Scenario-A models estimate pre-screening stunting risk from caregiver-reported, historical, and household predictors to prioritize confirmatory measurement when stadiometers are unavailable.
       </>
     ),
-    figureCaption: 'Fig. 4.2 LightGBM validation-derived operational threshold (\u03c4 = 0.36)',
+    figureCaption: 'Fig. 4.2 LightGBM validation-selected threshold (\u03c4 = 0.36)',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -36,10 +37,10 @@ const FLASHCARDS = [
     id: 'case_02',
     caseTag: 'CASE 02 // UNDERWEIGHT_COMPOSITE.MED',
     tabLabel: '02 UNDERWEIGHT',
-    question: 'How is underweight identified without weight scales?',
+    question: 'How is underweight risk prioritized without child scales?',
     answer: (
       <>
-        Underweight reflects <mark className="paper-highlight">composite depletion</mark> (WAZ &lt; -2 SD) spanning acute wasting and cumulative linear growth faltering. Scenario-A models evaluate maternal BMI, birth size, feeding history, and wealth quintiles to identify metabolic deficit early.
+        Underweight reflects <mark className="paper-highlight">composite weight-for-age deficit</mark> (WAZ &lt; -2 SD) spanning acute and chronic undernutrition. Scenario-A models combine maternal BMI, historical birth weight, feeding history, and household wealth to estimate pre-screening risk.
       </>
     ),
     figureCaption: 'Fig. 4.3 Composite dual-deficit risk density curve (\u03c4 = 0.30)',
@@ -58,13 +59,13 @@ const FLASHCARDS = [
     id: 'case_03',
     caseTag: 'CASE 03 // WASTING_EMERGENCY.MED',
     tabLabel: '03 WASTING',
-    question: 'Why evaluate wasting through recent morbidity?',
+    question: 'Why include recent morbidity in wasting pre-screening?',
     answer: (
       <>
-        Wasting represents <mark className="paper-highlight">acute tissue loss</mark> (WHZ &lt; -2 SD) and is associated with recent episodes of diarrhea, fever, or food shock. This non-invasive model provides a screening-support signal for risk-based prioritization.
+        Wasting represents <mark className="paper-highlight">acute weight-for-height deficit</mark> (WHZ &lt; -2 SD) and is associated with recent episodes of diarrhea, fever, or food shock. This model provides a non-diagnostic screening-support signal for triage prioritization.
       </>
     ),
-    figureCaption: 'Fig. 4.4 Validation-derived operational threshold (\u03c4 = 0.17)',
+    figureCaption: 'Fig. 4.4 Validation-selected operational threshold (\u03c4 = 0.17)',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -83,10 +84,10 @@ const FLASHCARDS = [
     question: 'What role does maternal health play in pediatric risk?',
     answer: (
       <>
-        Maternal age at first birth, <mark className="paper-highlight">antenatal care visits</mark>, and maternal BMI strongly predict early child growth failure. Incorporating these non-anthropometric determinants catches vulnerability at the earliest stages of life.
+        Maternal age at first birth, <mark className="paper-highlight">antenatal care visits</mark>, and maternal BMI contribute to model-estimated childhood undernutrition risk, supporting early community triage without requiring current child anthropometry.
       </>
     ),
-    figureCaption: 'Fig. 4.5 Maternal-child health intergenerational pathway (\u03c4 = 0.28)',
+    figureCaption: 'Fig. 4.5 Maternal-child determinant pathway',
     diagram: (
       <svg width="100%" height="45" viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="10" y1="35" x2="230" y2="35" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
@@ -100,8 +101,40 @@ const FLASHCARDS = [
   }
 ];
 
+function formatCutoff(value, status) {
+  if (status === 'loading') return 'Loading...';
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return `${value.toFixed(2)} (${(value * 100).toFixed(1)}%)`;
+  }
+  return 'Unavailable';
+}
+
 export default function HomePage() {
   const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [thresholds, setThresholds] = useState(null);
+  const [thresholdStatus, setThresholdStatus] = useState('loading');
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadThresholds() {
+      try {
+        const meta = await apiService.getMetadata();
+        if (isMounted) {
+          setThresholds(meta?.threshold_values || null);
+          setThresholdStatus(meta?.threshold_values ? 'ready' : 'error');
+        }
+      } catch {
+        if (isMounted) {
+          setThresholds(null);
+          setThresholdStatus('error');
+        }
+      }
+    }
+    loadThresholds();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const currentCard = FLASHCARDS[activeCardIndex];
 
@@ -113,11 +146,50 @@ export default function HomePage() {
     setActiveCardIndex((prev) => (prev < FLASHCARDS.length - 1 ? prev + 1 : 0));
   };
 
+  const outcomeCards = [
+    {
+      key: 'stunting',
+      tag: '01 // STUNTING',
+      criterion: 'HAZ < -2 SD',
+      accent: '#0369a1',
+      accentBg: 'rgba(2, 132, 199, 0.1)',
+      accentBorder: 'rgba(2, 132, 199, 0.25)',
+      icon: <HeartPulse size={22} />,
+      title: 'Chronic Linear Deficit Risk',
+      description:
+        'Model-estimated pre-screening risk for stunting (height-for-age Z-score, HAZ < -2 SD) to prioritize confirmatory physical measurement.'
+    },
+    {
+      key: 'underweight',
+      tag: '02 // UNDERWEIGHT',
+      criterion: 'WAZ < -2 SD',
+      accent: '#1d4ed8',
+      accentBg: 'rgba(37, 99, 235, 0.1)',
+      accentBorder: 'rgba(37, 99, 235, 0.25)',
+      icon: <BarChart3 size={22} />,
+      title: 'Composite Weight Deficit Risk',
+      description:
+        'Model-estimated pre-screening risk for underweight (weight-for-age Z-score, WAZ < -2 SD) combining demographic, maternal, and socioeconomic predictors.'
+    },
+    {
+      key: 'wasting',
+      tag: '03 // WASTING',
+      criterion: 'WHZ < -2 SD',
+      accent: '#b45309',
+      accentBg: 'rgba(217, 119, 6, 0.1)',
+      accentBorder: 'rgba(217, 119, 6, 0.25)',
+      icon: <ShieldAlert size={22} />,
+      title: 'Acute Deficit Screening Support',
+      description:
+        'Model-estimated pre-screening risk for wasting (weight-for-height Z-score, WHZ < -2 SD) incorporating recent 2-week morbidity and household context.'
+    }
+  ];
+
   return (
     <div className="container" style={{ paddingTop: '2rem' }}>
-      {/* Split 2-Column Hero Section (Matching SmartDocQ Design) */}
+      {/* Split 2-Column Hero Section */}
       <section className="hero-split-grid">
-        {/* Left Column: Bold Typography & Supported Targets */}
+        {/* Left Column: High-Contrast Typography & Supported Targets */}
         <div className="hero-left-col">
           <h1 className="smart-hero-title">
             Your community.<br />
@@ -139,8 +211,12 @@ export default function HomePage() {
           </div>
 
           <div className="supported-desc-group">
-            <p className="supported-desc-line">Screen childhood undernutrition across your community without physical scales.</p>
-            <p className="supported-desc-line">Explore offline SHAP-based model interpretability analysis.</p>
+            <p className="supported-desc-line">
+              Estimate childhood undernutrition pre-screening risk across your community without current child scales.
+            </p>
+            <p className="supported-desc-line">
+              Explore TreeSHAP feature attribution and non-diagnostic screening support.
+            </p>
           </div>
 
           <Link to="/screen" className="btn-open-smart">
@@ -149,7 +225,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Right Column: Realistic Paper Dossier Document Flashcard */}
+        {/* Right Column: Paper Dossier Document Flashcard */}
         <div className="paper-dossier-wrap">
           <div className="paper-dossier" key={currentCard.id}>
             <div className="paper-dossier-top">
@@ -205,206 +281,93 @@ export default function HomePage() {
       </section>
 
       {/* Capabilities Section */}
-      <section style={{ marginBottom: '6rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+      <section style={{ marginBottom: '5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <div className="supported-meta-label">
             01 // CAPABILITIES
           </div>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#ffffff', letterSpacing: '-0.02em', marginTop: '0.5rem' }}>
-            Make Every Screening <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400 }}>More Useful.</span>
+          <h2 style={{ fontSize: 'clamp(1.85rem, 3.8vw, 2.75rem)', color: 'var(--text-main)', letterSpacing: '-0.02em', marginTop: '0.5rem' }}>
+            Make Every Screening <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: 'var(--color-primary)' }}>More Useful.</span>
           </h2>
-          <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0.5rem auto 0', fontSize: '0.975rem' }}>
-            Tri-target epidemiological risk evaluation across all three internationally recognized pediatric undernutrition conditions.
+          <p style={{ color: 'var(--text-muted)', maxWidth: '620px', margin: '0.5rem auto 0', fontSize: '0.975rem' }}>
+            Tri-target pre-screening risk estimation for community triage across three pediatric undernutrition indicators (screening support only, not a clinical diagnosis).
           </p>
         </div>
 
-        {/* 3 Dark Slate Capability Cards */}
+        {/* 3 Balanced Light Outcome Cards */}
         <div className="results-grid">
-          {/* Stunting Card */}
-          <div className="card">
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              color: 'rgba(255, 255, 255, 0.6)',
-              marginBottom: '1rem'
-            }}>
-              <span>01 // STUNTING</span>
-              <span style={{ color: '#38bdf8' }}>HAZ &lt; -2 SD</span>
-            </div>
-
-            <div style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
-              borderRadius: '8px',
-              height: '110px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
+          {outcomeCards.map((card) => (
+            <div
+              key={card.key}
+              className="card"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem'
+              }}
+            >
               <div style={{
-                width: '3rem',
-                height: '3rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                color: 'var(--text-subtle)'
+              }}>
+                <span>{card.tag}</span>
+                <span style={{ color: card.accent }}>{card.criterion}</span>
+              </div>
+
+              <div style={{
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border-color)',
                 borderRadius: '8px',
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
+                padding: '0.9rem',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                color: '#38bdf8'
+                justifyContent: 'center'
               }}>
-                <HeartPulse size={24} />
+                <div style={{
+                  width: '2.75rem',
+                  height: '2.75rem',
+                  borderRadius: '8px',
+                  background: card.accentBg,
+                  border: `1px solid ${card.accentBorder}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: card.accent
+                }}>
+                  {card.icon}
+                </div>
               </div>
-            </div>
 
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
-              Chronic Linear Deficit.
-            </h3>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.55', marginBottom: '1.25rem' }}>
-              Captures cumulative linear growth failure caused by recurrent illness, dietary gaps, and environmental enteric dysfunction.
-            </p>
+              <h3 style={{ fontSize: '1.2rem', margin: 0, color: 'var(--text-main)' }}>
+                {card.title}
+              </h3>
 
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingTop: '0.85rem',
-              borderTop: '1px solid var(--border-color)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem'
-            }}>
-              <span style={{ color: 'var(--text-subtle)' }}>Referral Cutoff</span>
-              <span style={{ color: '#ffffff', fontWeight: 700 }}>35.0%</span>
-            </div>
-          </div>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.55', margin: 0 }}>
+                {card.description}
+              </p>
 
-          {/* Underweight Card */}
-          <div className="card">
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              color: 'rgba(255, 255, 255, 0.6)',
-              marginBottom: '1rem'
-            }}>
-              <span>02 // UNDERWEIGHT</span>
-              <span style={{ color: '#60a5fa' }}>WAZ &lt; -2 SD</span>
-            </div>
-
-            <div style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
-              borderRadius: '8px',
-              height: '110px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
               <div style={{
-                width: '3rem',
-                height: '3rem',
-                borderRadius: '8px',
-                background: 'rgba(96, 165, 250, 0.1)',
-                border: '1px solid rgba(96, 165, 250, 0.25)',
+                marginTop: 'auto',
                 display: 'flex',
+                justifyContent: 'space-between',
                 alignItems: 'center',
-                justifyContent: 'center',
-                color: '#60a5fa'
+                paddingTop: '0.85rem',
+                borderTop: '1px solid var(--border-color)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem'
               }}>
-                <BarChart3 size={24} />
+                <span style={{ color: 'var(--text-subtle)' }}>Referral Cutoff</span>
+                <span style={{ color: 'var(--text-main)', fontWeight: 700 }}>
+                  {formatCutoff(thresholds?.[card.key], thresholdStatus)}
+                </span>
               </div>
             </div>
-
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
-              Composite Growth Depletion.
-            </h3>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.55', marginBottom: '1.25rem' }}>
-              Captures combined linear growth deficits and body mass depletion. Highly sensitive to maternal nutrition and infant feeding.
-            </p>
-
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingTop: '0.85rem',
-              borderTop: '1px solid var(--border-color)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem'
-            }}>
-              <span style={{ color: 'var(--text-subtle)' }}>Referral Cutoff</span>
-              <span style={{ color: '#ffffff', fontWeight: 700 }}>31.0%</span>
-            </div>
-          </div>
-
-          {/* Wasting Card */}
-          <div className="card">
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              color: 'rgba(255, 255, 255, 0.6)',
-              marginBottom: '1rem'
-            }}>
-              <span>03 // WASTING</span>
-              <span style={{ color: '#f59e0b' }}>WHZ &lt; -2 SD</span>
-            </div>
-
-            <div style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
-              borderRadius: '8px',
-              height: '110px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
-              <div style={{
-                width: '3rem',
-                height: '3rem',
-                borderRadius: '8px',
-                background: 'rgba(245, 158, 11, 0.1)',
-                border: '1px solid rgba(245, 158, 11, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#f59e0b'
-              }}>
-                <ShieldAlert size={24} />
-              </div>
-            </div>
-
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
-              Acute Tissue Loss & Screening Support.
-            </h3>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: '1.55', marginBottom: '1.25rem' }}>
-              Identifies rapid weight loss and severe acute vulnerability, frequently triggered by recent diarrhea, fever, or food shock.
-            </p>
-
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingTop: '0.85rem',
-              borderTop: '1px solid var(--border-color)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem'
-            }}>
-              <span style={{ color: 'var(--text-subtle)' }}>Referral Cutoff</span>
-              <span style={{ color: '#ffffff', fontWeight: 700 }}>17.0%</span>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </div>
