@@ -75,9 +75,9 @@ Raw NFHS-5 Microdata (IAKR7EDT/IAKR7EFL.DTA)
          │
          ▼
 [Step 9: Model Packaging & Versioning]
-  - models/baseline/: Original baseline references
-  - models/candidate/: Multi-algorithm candidate benchmarks
-  - models/production/: Serialized champion pipelines + SHA-256 cryptographic integrity hashes
+  - models/v1/: Active serving 30-feature baseline (`nutrisense-scenario-a-v1.0.0`, 30 raw -> 77 transformed matrix columns, `models/model_registry.json`)
+  - models/candidate/: Multi-algorithm validation benchmarks
+  - models/production/: Experimental candidate (`nutrisense-scenario-a-v2.1.0-production`, 30 raw + 12 internal derived -> 42 intermediate -> 89 transformed columns; not used by production inference)
          │
          ▼
 [Step 10: FastAPI Inference Service & Explainable AI]
@@ -176,8 +176,8 @@ research/
 ### Experiment Summary & Methodology
 1. **Calibration Analysis (`research/calibration/`)**:
    - **Method**: 10-bin reliability diagrams, Logistic calibration slope & intercept, Expected Calibration Error (ECE), and Brier score.
-   - **Data Split**: Evaluated on Validation split ($N = 33,153$); Calibrated model fitted via 5-fold out-of-fold Platt sigmoid scaling on Training split ($N = 155,041$).
-   - **Key Result**: Baseline LightGBM is inherently well-calibrated (Intercept $\approx 0.0$, Slope $\approx 1.0$, ECE $< 0.008$); post-hoc Platt scaling yields negligible gain ($\Delta \text{Brier} < 0.0001$).
+   - **Data Split**: Evaluated on Validation split ($N = 33,153$); Sigmoid-calibrated model (`CalibratedClassifierCV(..., method="sigmoid", cv=3)`) fitted on Training split ($N = 155,041$).
+   - **Key Result**: Uncalibrated baseline LightGBM is well-calibrated on the validation split (Brier: 0.2112 stunting, 0.1942 underweight, 0.1474 wasting; ECE: 0.0071, 0.0082, 0.0061; slopes: 1.0761, 1.0857, 1.0091). In contrast, post-hoc `cv=3` Platt sigmoid scaling **did not improve probability quality in this experiment**: Brier scores degraded across all three targets (0.2198 stunting, 0.2117 underweight, 0.1520 wasting), ECE worsened for stunting (0.0363) and underweight (0.0716), and calibration slopes became severely distorted/inverted (2.9716 stunting, 7.4754 underweight, -3.7474 wasting). Consequently, uncalibrated LightGBM probabilities are retained. (This finding is specific to the evaluated `cv=3` sigmoid experiment and does not imply calibration is universally ineffective.)
 2. **Ablation Studies (`research/ablation/`)**:
    - **Method**: Controlled incremental feature inclusion: Exp A (30 baseline), Exp B (+Maternal), Exp C (+Child vulnerability), Exp D (+Healthcare), Exp E (+WASH), Exp F (All 12 domain engineered features).
    - **Data Split**: Trained strictly on Training split; evaluated strictly on Validation split.

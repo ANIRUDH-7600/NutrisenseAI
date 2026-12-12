@@ -9,7 +9,7 @@
 
 **NutriSense AI** is a machine-learning research framework and security-hardened web application designed to support community pre-screening of early childhood undernutrition in resource-constrained public health settings.
 
-Operating under **Scenario A (Scale-Free Community Pre-Screening)**, NutriSense AI evaluates a child's risk of undernutrition exclusively through **30 non-anthropometric indicators** (maternal health history, child demographics, recent morbidity symptoms, and household living conditions). The system does not require physical weighing scales, stadiometers, or length boards, enabling frontline health workers (such as ASHA and Anganwadi workers in India) to prioritize vulnerable children for subsequent confirmatory physical measurement.
+Operating under **Scenario A (Child-Anthropometry-Free Community Pre-Screening)**, NutriSense AI evaluates a child's risk of undernutrition using **30 predictors excluding current child anthropometric measurements** (maternal health history including maternal BMI, child demographics, historical birth weight, recent morbidity symptoms, and household living conditions). The system does not require current child weighing scales, stadiometers, or length boards, enabling frontline health workers (such as ASHA and Anganwadi workers in India) to prioritize vulnerable children for subsequent confirmatory physical measurement.
 
 > [!WARNING]
 > **SCREENING SUPPORT ONLY — NOT A CLINICAL DIAGNOSIS DEVICE**
@@ -35,7 +35,7 @@ To investigate whether machine learning models trained on routine, non-anthropom
 
 ## Key Features
 
-- **Zero-Hardware Community Pre-Screening:** Operates exclusively on 30 non-invasive predictors gathered via standard caregiver interviews.
+- **Child-Anthropometry-Free Community Pre-Screening:** Operates on 30 predictors excluding current child anthropometric measurements, gathered via caregiver interviews and maternal/health-card records.
 - **Explainable AI Dashboard (TreeSHAP):** Real-time observation-level feature attribution explaining *why* the AI estimated high or low risk, separating risk-increasing vs protective factors with actionable improvement guidance.
 - **Personalized Nutrition Recommendations Engine:** Pediatric feeding guidance and daily targets (calories, protein, zinc, iron, calcium, vitamin A, hydration) calibrated to ICMR-NIN (2020) and WHO IYCF standards based on child age, illness history, and predicted risks.
 - **What-If / Scenario Simulator:** Counterfactual simulation engine allowing health workers to test lifestyle and care adjustments (e.g., maternal BMI, breastfeeding, illness resolution, sanitation) on identical trained LightGBM models without overwriting the child's record.
@@ -43,7 +43,7 @@ To investigate whether machine learning models trained on routine, non-anthropom
 - **Multi-Target Nutritional Intelligence:** Tri-target architecture assessing chronic stunting, composite underweight, and acute wasting simultaneously.
 - **Sensitivity-Constrained Operating Points:** Validation-derived decision thresholds optimized to achieve $\ge 60\%$ sensitivity on imbalanced outcomes.
 - **Security-Hardened Architecture:** Asynchronous FastAPI backend with stateless JWT token revocation, user-level screening isolation (IDOR/BOLA defense), bcrypt password hashing, Pydantic v2 input sanitization, and SHA-256 cryptographic model verification.
-- **Automated Test Coverage:** Validated across automated backend API/security/ML test suites (192 API, security, database, and inference tests; 29 ML validation, explainability, and What-If tests) and 16 frontend unit tests.
+- **Automated Test Coverage:** Verified across the full backend test suite (`464` tests in `backend/tests/` covering API, security, database, inference, data curation, and ML validation) and `16` frontend unit tests.
 
 ---
 
@@ -134,7 +134,7 @@ Ground truth is established using WHO Child Growth Standards (2006) with strict 
 
 ## Feature Schema
 
-The production schema (`scenario-a-30-v1`) contains exactly 30 non-anthropometric predictors. Four sensitive attributes (`caste_category`, `religion_category`, `household_head_female`, and `mother_education_level`) were deliberately excluded as an operational governance decision.
+The production schema (`scenario-a-30-v1`) contains exactly 30 predictors excluding current child anthropometric measurements. Four sensitive attributes (`caste_category`, `religion_category`, `household_head_female`, and `mother_education_level`) were deliberately excluded as an operational governance decision.
 
 ### 1. Categorical Features (5) — One-Hot Encoded
 - `child_age_group`: Completed age bracket (00–05m, 06–11m, 12–23m, 24–35m, 36–47m, 48–59m)
@@ -153,9 +153,9 @@ The production schema (`scenario-a-30-v1`) contains exactly 30 non-anthropometri
 
 ## Model Evaluation
 
-Models were evaluated out-of-sample on the locked test partition ($N_{\text{test}} = 33,069$ child records) using pre-specified validation-derived operating thresholds:
+Models were evaluated out-of-sample on the held-out test partition ($N_{\text{test}} = 33,069$ child records) using validation-selected operating thresholds:
 
-| Target | Test Sample ($N$) | Locked Threshold ($\tau$) | ROC-AUC | PR-AUC | Sensitivity | Specificity | PPV (Precision) | F1-Score |
+| Target | Test Sample ($N$) | Validation Threshold ($\tau$) | ROC-AUC | PR-AUC | Sensitivity | Specificity | PPV (Precision) | F1-Score |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Stunting** | 30,772 | **0.36** | **0.6640** | 0.5134 | 60.89% | 63.24% | 47.82% | 0.5357 |
 | **Underweight** | 31,433 | **0.30** | **0.6808** | 0.4827 | 67.53% | 58.45% | 42.06% | 0.5183 |
@@ -187,7 +187,7 @@ NutriSense AI is operationalized as a decoupled client-server architecture:
   └─ Screening intake form, dynamic risk cards, history dashboard
                   │
                   ▼ HTTPS / JSON REST
-  [Application Server: FastAPI (Python 3.11)]
+  [Application Server: FastAPI (Python >= 3.10)]
   ├─ Pydantic v2 input validation (ConfigDict: extra="forbid")
   ├─ JWT authentication & stateless token revocation
   ├─ Server-side user ownership enforcement (IDOR/BOLA defense)
@@ -262,8 +262,8 @@ npm install
 Copy the environment template files and configure your local settings:
 
 ```bash
-# Root / Backend configuration
-cp .env.example backend/.env
+# Backend configuration
+cp backend/.env.example backend/.env
 
 # Frontend configuration
 cp frontend/.env.example frontend/.env
@@ -299,6 +299,9 @@ From the `backend/` directory with your virtual environment activated:
 uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
+> [!NOTE]
+> **Multi-Worker Production Deployment:** The built-in authentication rate limiter (`src/api/rate_limiter.py`) stores sliding-window counters in-memory per worker process. If deploying behind multiple Uvicorn/Gunicorn workers or horizontally scaled containers, configure shared rate limiting (e.g., Redis or an upstream reverse proxy).
+
 - **API Base:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - **Interactive OpenAPI Docs:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Service Liveness:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
@@ -321,26 +324,36 @@ npm run dev
 
 ---
 
+## Deployment Modes
+
+1. **Local Academic Demonstration (Recommended for Viva / Review):**
+   - Run MongoDB locally (`mongodb://localhost:27017`), start FastAPI with `uvicorn src.api.main:app --host 127.0.0.1 --port 8000`, and start Vite (`npm run dev`).
+   - Uses `NUTRISENSE_ENV=development` and local `backend/.env` with a generated `JWT_SECRET`.
+2. **Single-Worker Production Deployment:**
+   - Build the static frontend (`cd frontend && npm run build`, served via Nginx/Caddy/CDN) and run FastAPI behind a reverse proxy with HTTPS, `NUTRISENSE_ENV=production`, explicit `NUTRISENSE_ALLOWED_ORIGINS`, a reachable `MONGODB_URI`, and a strong 32+ character `JWT_SECRET`.
+   - Note: `NUTRISENSE_ENV=production` fails startup if `MONGODB_URI` is unreachable.
+3. **Multi-Worker / Cloud Production Deployment (Additional Requirements):**
+   - The built-in rate limiter (`src/api/rate_limiter.py`) is **in-memory per process**. Before scaling to multiple Uvicorn/Gunicorn workers or containers, configure a shared rate limiter (e.g., Redis or reverse-proxy rate limiting).
+   - No `Dockerfile` or `docker-compose.yml` is currently packaged; containerization must be added if deploying to container platforms.
+   - This prototype has not undergone independent third-party penetration testing or prospective clinical validation.
+
+---
+
 ## Testing
 
 NutriSense AI includes comprehensive automated regression suites:
 
-### Backend Tests (192 API, Security, Database & Inference Tests)
+### Full Backend Test Suite (464 Tests)
 ```bash
 cd backend
-python -m pytest tests/test_security_phase1.py tests/test_register_phase2.py tests/test_login_phase3.py tests/test_logout_phase4.py tests/test_route_protection_phase5.py tests/test_ownership_phase6.py tests/test_security_hardening_phase7.py tests/test_api.py tests/test_inference_pipeline.py tests/test_database.py tests/test_model_performance_api.py tests/test_rate_limiter_proxy.py -q
+python -m pytest tests -q
 ```
 
-### ML Research & Explainability/What-If Tests (29 Tests)
-```bash
-cd backend
-python -m pytest tests/test_deep_research.py tests/test_features_8.py tests/test_model_improvement.py -q
-```
-
-### Frontend Tests (16 Unit Tests)
+### Frontend Tests (16 Unit Tests) & Production Build
 ```bash
 cd frontend
 npm test
+npm run build
 ```
 
 ---
